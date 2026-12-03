@@ -2,509 +2,1534 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TISAYAI · Character Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1d;--line:#30302e;--gold:#c7b899;--ivory:#eeeae1;--muted:#a39f96;--radius:16px;font-family:Arial,Helvetica,sans-serif}
+:root{color-scheme:dark;--bg:#08090c;--panel:#111218;--line:#30323b;--gold:#d4c6a9;--text:#eeeae3;--muted:#a1a3ac;font-family:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1c1915 0,transparent 35%),var(--bg);color:var(--ivory);font-size:16px;line-height:1.5}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at top,#1a1c27,#08090c 55%);font-size:14px;line-height:1.6;min-height:100vh}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{opacity:.4;cursor:not-allowed}
 a{color:var(--gold);text-decoration:none}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
-h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.02}
-h2{font-size:1.7rem}
-h3{font-size:1.25rem}
-.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-weight:700}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.25}
+h1{font-size:2.3rem}
+h2{font-size:1.25rem}
+h3{font-size:1rem}
+.shell{width:min(100% - 28px,1060px);margin:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{font:1.05rem Georgia,serif;letter-spacing:.16em;display:flex;align-items:center;gap:10px}
+.sigil{color:var(--gold);font-size:1.6rem;text-shadow:0 0 14px #d4c6a940}
+.eyebrow{font-size:.65rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .muted,.hint{color:var(--muted)}
-.hint{font-size:.83rem;line-height:1.45}
-.header{position:sticky;top:0;z-index:10;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:#0b0b0cf2;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:12px;font:1.38rem Georgia,serif;letter-spacing:.18em;color:var(--ivory);white-space:nowrap}
-.mark{color:var(--gold);font-size:2rem;line-height:1}
-.wrap{max-width:1450px;margin:auto;padding:34px clamp(16px,4vw,52px) 60px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.primary,.secondary,.quiet,.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:9px;border:1px solid var(--line);font-size:.9rem;font-weight:600;text-align:center}
-.primary{background:var(--gold);color:#181510;border-color:var(--gold)}
-.secondary{background:var(--panel2);color:var(--ivory)}
-.quiet{background:transparent;color:var(--muted)}
-.chip{background:transparent;color:var(--muted);padding:7px 13px;border-radius:999px;font-size:.78rem}
-.chip.active{background:var(--gold);color:#171410;border-color:var(--gold)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.stack{display:grid;gap:16px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.full{grid-column:1/-1}
-label{display:grid;gap:7px;font-size:.87rem;color:var(--gold)}
-input:not([type=checkbox]),textarea,select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);background:#0e0e10;border-radius:8px}
-textarea{resize:vertical;min-height:100px}
-input[type=file]{font-size:.8rem}
+.hint{font-size:.76rem;line-height:1.5}
+.intro{display:grid;gap:7px;padding:23px 0 18px}
+.nav{display:flex;gap:7px;overflow:auto;padding-bottom:12px}
+.btn{background:#14151c;border:1px solid var(--line);color:var(--text);font-size:.74rem;letter-spacing:.045em;padding:10px 12px;min-height:39px;border-radius:5px;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;text-align:center}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 15px #d4c6a91a}
+.primary{background:var(--gold);border-color:var(--gold);color:#14151a;font-weight:700}
+.btn.active{border-color:var(--gold);color:var(--gold)}
+.btn.danger{color:#dba39f}
+.wide{width:100%}
+.panel{border:1px solid var(--line);background:#111218e8;border-radius:8px;padding:15px;display:grid;gap:13px}
+.stack{display:grid;gap:14px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.fields{display:grid;gap:12px}
+.field{display:grid;gap:6px;color:var(--gold);font-size:.78rem}
+input:not([type=checkbox]),textarea,select{width:100%;min-width:0;padding:11px 12px;border:1px solid #343641;border-radius:5px;background:#0c0d12;font-size:16px}
 input[type=checkbox]{accent-color:var(--gold)}
-.tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{display:inline-flex;padding:4px 10px;border:1px solid #49443b;border-radius:999px;font-size:.76rem;color:var(--gold)}
-.cover{aspect-ratio:2/3;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#38302b,#171617 65%);display:grid;place-items:center;border-radius:12px}
-.cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
-.placeholder{font:4rem Georgia,serif;color:#766b57;text-align:center}
-.cover-label{position:absolute;top:12px;left:12px;background:#101012db;border:1px solid #6c6250;padding:5px 9px;text-transform:uppercase;font-size:.65rem;letter-spacing:.12em;color:var(--gold);max-width:90%}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
-.card .cover{border-radius:0}
-.card-body{padding:15px;display:grid;gap:8px}
-.subtitle{font-size:.84rem;color:var(--muted)}
-.divider{border:0;border-top:1px solid var(--line);margin:4px 0}
+textarea{resize:vertical;min-height:90px}
+details{border:1px solid var(--line);background:#101116;border-radius:6px;padding:12px}
+summary{cursor:pointer;color:var(--gold);font-size:.83rem;font-weight:600}
+details .fields,details .stack{margin-top:13px}
+.pill{font-size:.65rem;padding:3px 8px;border:1px solid #45464e;border-radius:999px;color:var(--gold);white-space:nowrap}
+.notice{font-size:.78rem;color:#c9c4b5;border:1px solid #4b4944;padding:10px 12px;line-height:1.5;background:#17171a;border-radius:6px}
+.status{font-size:.8rem;color:var(--gold);min-height:1.3em}
+.error{color:#f1aba3}
 .hidden,[hidden]{display:none!important}
-.notice{border:1px solid #655943;border-radius:10px;padding:12px 14px;background:#1d1912;color:var(--gold);font-size:.85rem}
-.error{color:#efada6!important}
-.status{min-height:1.4em;font-size:.85rem;color:var(--gold)}
-.foot{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.pill{font-size:.76rem;color:var(--gold);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
-.studio{display:grid;grid-template-columns:minmax(210px,260px) minmax(340px,1fr) minmax(210px,300px);gap:20px;align-items:start}
-.record{display:flex;justify-content:space-between;width:100%;gap:8px;background:#19191a;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left;align-items:center}
-.record.active{border-color:var(--gold);color:var(--gold)}
-.records{display:grid;gap:7px;max-height:430px;overflow:auto}
-.section-nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
-@media(max-width:1050px){.studio{grid-template-columns:220px 1fr}.studio>aside:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.studio>aside:last-child .cover{max-width:250px}}
-@media(max-width:720px){.studio{display:flex;flex-direction:column}.studio>*{width:100%}.studio>aside:last-child{display:flex;flex-direction:column}.records{max-height:190px}.fields{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}.header{padding:13px 16px;flex-wrap:wrap}.brand{font-size:1.15rem}.wrap{padding-top:24px}}
+.cover{width:100%;aspect-ratio:2/3;overflow:hidden;display:grid;place-items:center;background:#0c0d12;border:1px solid var(--line);border-radius:6px;position:relative}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.preview{display:grid;grid-template-columns:100px minmax(0,1fr);gap:13px;align-items:center}
+.preview h2{color:var(--gold);overflow-wrap:anywhere}
+.tag{font-size:.67rem;color:var(--gold);padding:3px 7px;border:1px solid #474650;border-radius:14px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.record{display:flex;align-items:center;gap:12px;text-align:left;background:#101116;border:1px solid var(--line);padding:10px;border-radius:6px;width:100%}
+.record:hover{border-color:var(--gold)}
+.record .cover{width:55px;flex:0 0 55px}
+.record .record-text{flex:1;min-width:0}
+.record strong{font-family:Georgia,serif;font-size:1rem;font-weight:normal;display:block;color:var(--gold);overflow-wrap:anywhere}
+.steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.66rem;color:var(--muted);letter-spacing:.03em}
+.steps b{color:var(--gold);font-weight:normal}
+.savebar{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 0;background:#08090cee;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.savebar .btn{white-space:normal}
+.foot{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.67rem}
+.empty{padding:22px 10px;text-align:center;border:1px dashed var(--line);color:var(--muted)}
+.copyarea{min-height:220px;font-family:monospace;font-size:12px}
+dialog{width:min(92vw,650px);max-height:88vh;overflow:auto;background:#111218;border:1px solid #686051;color:var(--text);border-radius:8px;padding:16px}
+dialog::backdrop{background:#000c}
+.editor-grid{display:grid;gap:14px}
+.counter{font:1.85rem Georgia,serif;color:var(--gold)}
+.separator{border:0;border-top:1px solid var(--line);margin:3px 0}
+@media(min-width:760px){
+.shell{width:min(100% - 50px,1060px)}
+.editor-grid{grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.full{grid-column:1/-1}
+.panel{padding:20px}
+.preview{grid-template-columns:1fr}
+.preview .cover{max-width:220px;margin:auto}
+.savebar{position:static;background:transparent}
+.side{position:sticky;top:15px}
+.record{padding:13px}
+.nav{gap:10px}
+}
 </style>
 </head>
 <body>
-<header class="header">
-<a class="brand" href="tisayai-archive.html"><span class="mark">𒌐</span>TISAY AI</a>
-<div class="row"><span class="pill">LOCAL STUDIO</span><a class="quiet" href="tisayai-archive.html">Archive preview</a></div>
+
+<div class="shell">
+
+<header class="masthead">
+<a class="brand" href="tisayai-archive.html"><span class="sigil">𒌐</span>TISAY AI</a>
+<a class="eyebrow" href="tisayai-archive.html">View archive</a>
 </header>
 
-<main class="wrap">
-<div class="section-title">
-<div><div class="eyebrow">Creator tools / 01</div><h1>Character Studio</h1><p class="muted">Create, curate and export your character archive.</p></div>
-<div class="row"><button id="new" class="secondary">+ New character</button><button id="exportArchive" class="primary">Export published archive</button></div>
-</div>
-<div class="notice" style="margin-bottom:20px">Local workspace. Export backups before clearing browser data. Keep this editor private; do not publish it as an authenticated admin panel.</div>
+<main>
 
-<div class="studio">
-<aside class="panel stack">
-<div class="section-title"><div><div class="eyebrow">Collection</div><h2>Records</h2></div><span id="recordCount" class="pill">0</span></div>
-<input id="find" placeholder="Find a character…">
-<div id="records" class="records"></div>
-<hr class="divider">
-<label>Import character card JSON<input id="importCard" type="file" accept=".json,application/json"></label>
-<label>Import archive / backup<input id="importArchive" type="file" accept=".json,application/json"></label>
-<button id="backup" class="secondary">Export complete backup</button>
-<p class="hint">Backups include draft records and JSON definitions. Original PNGs are exported separately.</p>
-<label>Optional global counter API<input id="endpoint" placeholder="https://…/downloads"></label>
-<p class="hint">Leave empty for now. The website will use clearly labeled local test counters.</p>
-</aside>
-
-<section class="panel stack">
-<div class="section-title"><div><div class="eyebrow">Record editor</div><h2 id="formTitle">New character</h2></div><span class="pill" id="editStatus">Draft</span></div>
-<div class="section-nav row" id="tabs">
-<button class="chip active" data-tab="identity">Identity</button>
-<button class="chip" data-tab="art">Artwork</button>
-<button class="chip" data-tab="story">Profile</button>
-<button class="chip" data-tab="files">Files & links</button>
+<div class="intro">
+<div class="eyebrow">Creator workspace</div>
+<h1>Character Studio</h1>
+<p class="muted">Import a card. Curate its showcase. Update your website.</p>
 </div>
 
-<form id="form" class="stack" novalidate>
-<section class="fields tab" data-section="identity">
-<label>Character name *<input id="name" required placeholder="Malak"></label>
-<label>Record ID<input id="id" placeholder="Auto-generated"></label>
-<label>Subtitle<input id="subtitle" placeholder="The Archimp Demonlord"></label>
-<label>Alias<input id="alias"></label>
-<label>Universe<input id="universe" placeholder="Helter Skelter"></label>
-<label>Category<select id="category"><option>Original</option><option>World / Group</option><option>Collaboration</option><option>Gift</option></select></label>
-<label class="full">Tags (comma separated)<input id="tags" placeholder="Fantasy, Demon, Villain"></label>
-<label>Content rating<select id="rating"><option>SFW</option><option>NSFW</option></select></label>
-<label>Publication status<select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
-<label>Featured character<span><input id="featured" type="checkbox"> Include in featured collection</span></label>
-<label>Accent color<input id="accent" type="color" value="#c7b899"></label>
+<nav class="nav">
+<button class="btn active" data-view="edit">Add character</button>
+<button class="btn" data-view="library">My characters <span id="navCount" class="pill">0</span></button>
+<button class="btn" data-view="publish">Update website</button>
+</nav>
+
+<div id="globalStatus" class="status" role="status"></div>
+
+<section id="edit" class="view">
+
+<div class="editor-grid">
+<div class="stack">
+
+<section class="panel">
+
+<div class="row between">
+<div>
+<p class="eyebrow">Step 1</p>
+<h2 id="editTitle">Import your character card</h2>
+</div>
+<span id="badge" class="pill">New</span>
+</div>
+
+<p class="hint">Choose the original character JSON you normally use for your bots. The editor fills in information automatically and keeps the original card intact.</p>
+
+<button class="btn primary wide" id="pickCard" type="button">Import character JSON</button>
+<input id="cardInput" type="file" accept=".json,application/json" hidden>
+
+<div class="notice" id="importStatus">No character card attached. You can also create a showcase manually.</div>
+
 </section>
 
-<section class="fields tab hidden" data-section="art">
-<label class="full">TCG cover URL (ImgChest direct image)<input id="cover" type="url" placeholder="https://…/cover.png"><span class="hint">The complete cover is displayed without cropping its artwork, frame or text.</span></label>
-<label class="full">Gallery URLs (one per line)<textarea id="gallery" placeholder="https://…/artwork.png"></textarea></label>
-</section>
+<form id="editForm" class="stack" novalidate>
 
-<section class="fields tab hidden" data-section="story">
-<label class="full">Public character introduction<textarea id="description"></textarea></label>
-<label class="full">Lore & worldbuilding<textarea id="lore" rows="6"></textarea></label>
-<label class="full">Character details (one label: value per line)<textarea id="details" placeholder="Occupation: Lord Justice&#10;MBTI: ENTP&#10;Age: 38"></textarea></label>
-</section>
+<section class="panel">
 
-<section class="fields tab hidden" data-section="files">
-<div class="full stack">
-<h3>Character card files</h3>
-<p class="hint">Your original bot definition remains separate from the public character profile.</p>
-<label>Import or replace card JSON<input id="cardFile" type="file" accept=".json,application/json"></label>
-<div class="row"><span id="cardStatus" class="pill">No card imported</span><button type="button" class="secondary" id="exportCard">Export card JSON</button><button type="button" class="quiet" id="clearCard">Remove</button></div>
+<div>
+<p class="eyebrow">Step 2</p>
+<h2>Showcase details</h2>
+</div>
+
+<p class="hint">Review the imported information. Only the showcase fields appear on the public profile; the original card is available through its download button.</p>
+
+<div class="fields two">
+
+<label class="field">Character name *
+<input id="name" placeholder="Malak">
+</label>
+
+<label class="field">Subtitle
+<input id="subtitle" placeholder="The Archimp Demonlord">
+</label>
+
+<label class="field">Universe
+<input id="universe" placeholder="Helter Skelter" list="universes">
+<datalist id="universes"></datalist>
+</label>
+
+<label class="field">Tags (comma separated)
+<input id="tags" placeholder="Fantasy, Demon, Villain">
+</label>
+
+<label class="field full">Public introduction
+<textarea id="description" placeholder="Tell visitors about this character…"></textarea>
+</label>
+
+<label class="field">TCG cover image URL
+<input id="cover" inputmode="url" placeholder="https://…">
+</label>
+
+<label class="field">Content rating
+<select id="rating">
+<option>SFW</option>
+<option>NSFW</option>
+</select>
+</label>
+
+</div>
 
 <details>
-<summary style="cursor:pointer;color:var(--gold)">Advanced · edit card JSON</summary>
-<div class="stack" style="margin-top:12px">
-<label>Raw character card JSON<textarea id="rawCard" spellcheck="false" rows="12" placeholder="Paste or import a card definition…"></textarea></label>
-<button type="button" class="secondary" id="applyRaw">Apply raw JSON</button>
-<p class="hint">Apply your JSON changes, then save the character.</p>
+
+<summary>Optional details &amp; gallery</summary>
+
+<div class="fields two">
+
+<label class="field">Alias
+<input id="alias">
+</label>
+
+<label class="field">Category
+<select id="category">
+<option>Original</option>
+<option>World / Group</option>
+<option>Collaboration</option>
+<option>Gift</option>
+</select>
+</label>
+
+<label class="field full">Lore &amp; worldbuilding
+<textarea id="lore"></textarea>
+</label>
+
+<label class="field full">Gallery image URLs (one per line)
+<textarea id="gallery" placeholder="https://…"></textarea>
+</label>
+
+<label class="field full">Character details (one label: value per line)
+<textarea id="details" placeholder="Age: 38&#10;Occupation: Lord Justice"></textarea>
+</label>
+
+<label class="field">Accent color
+<input id="accent" type="color" value="#d4c6a9">
+</label>
+
+<label class="field">Record ID
+<input id="id" placeholder="Auto-generated">
+</label>
+
+<label class="field">
+<span><input id="featured" type="checkbox"> Featured character</span>
+</label>
+
 </div>
 </details>
 
-<label>Original V2 PNG<input id="pngFile" type="file" accept=".png,image/png"></label>
-<label>Published V2 PNG path or URL<input id="png" placeholder="cards/malak.png"></label>
-<p class="hint">Export the original PNG unchanged and upload it to the cards folder on GitHub. A direct file URL is also supported.</p>
-<button type="button" class="secondary" id="exportPNG">Export original PNG</button>
-<hr class="divider">
-<h3>External platforms</h3>
-<p class="hint">Four optional links appear as understated text beneath the site's primary download buttons.</p>
-<div class="fields" id="links"></div>
-</div>
 </section>
 
-<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:16px">
-<button type="button" id="remove" class="quiet" style="color:#d69b93">Delete record</button>
-<button class="primary" type="submit">Save character</button>
+<section class="panel">
+
+<div>
+<p class="eyebrow">Step 3</p>
+<h2>Downloads &amp; links</h2>
 </div>
+
+<p class="hint">Your imported character JSON is already attached. You only need to add a V2 PNG if you want that download as well.</p>
+
+<button type="button" id="pickPNG" class="btn wide">Choose original V2 PNG</button>
+
+<input id="pngInput" type="file" accept=".png,image/png" hidden>
+
+<div id="pngStatus" class="hint">No PNG selected.</div>
+
+<label class="field">V2 PNG file URL or GitHub path
+<input id="png" placeholder="cards/malak.png">
+</label>
+
+<button id="exportPNG" class="btn" type="button">Download attached PNG for GitHub</button>
+
+<p class="hint">Upload the original PNG to the path shown above. An external direct file URL must support browser downloads.</p>
+
+<details>
+<summary>Cross-posting links (up to 4)</summary>
+<div id="links" class="fields two"></div>
+</details>
+
+<details>
+<summary>Advanced · original character JSON</summary>
+
+<div class="stack">
+
+<p class="hint">Editing this changes the downloadable character card. Your showcase fields are independent.</p>
+
+<textarea id="rawCard" class="copyarea" spellcheck="false"></textarea>
+
+<div class="row">
+<button type="button" class="btn" id="applyRaw">Apply changes</button>
+<button type="button" class="btn" id="downloadCard">Download original card JSON</button>
+</div>
+
+</div>
+
+</details>
+
+</section>
+
+<div class="status" id="editStatus" role="status"></div>
+
+<div class="savebar">
+<button class="btn" id="draft" type="button">Save draft</button>
+<button class="btn primary" type="submit">Save for website</button>
+</div>
+
 </form>
-<div id="message" role="status" class="status"></div>
-</section>
-
-<aside class="stack">
-<section class="panel stack"><div class="eyebrow">Live TCG cover preview</div><div id="preview"></div><p class="hint">Paste a direct image URL to preview your cover.</p></section>
-<section class="panel stack"><h3>Profile preview</h3><div id="profilePreview" class="stack"></div></section>
-</aside>
 </div>
 
-<footer class="foot" style="margin-top:30px"><span>𒌐 TISAYAI · Character Studio</span><span>Archive schema v1</span></footer>
+<aside class="side stack">
+
+<section class="panel">
+<p class="eyebrow">Live showcase preview</p>
+<div class="preview" id="preview"></div>
+</section>
+
+<section class="panel">
+<p class="eyebrow">What happens next?</p>
+<div class="steps"><b>Import card</b> → Review → Save → Copy website JSON</div>
+<p class="hint">Saving for website adds this record to your published list. Your live GitHub website changes only when you update its database.</p>
+</section>
+
+</aside>
+
+</div>
+</section>
+
+<section id="library" class="view hidden stack">
+
+<div class="panel">
+
+<div class="row between">
+<h2>My characters</h2>
+<button class="btn primary" id="newCharacter">+ New</button>
+</div>
+
+<input id="search" placeholder="Search saved characters">
+
+<div id="recordList" class="stack"></div>
+
+</div>
+</section>
+
+<section id="publish" class="view hidden stack">
+
+<div class="panel">
+
+<div>
+<p class="eyebrow">Final step</p>
+<h2>Update your website</h2>
+</div>
+
+<div class="row between">
+
+<div>
+<div class="counter" id="publishedCount">0</div>
+<p class="hint">Characters included in website JSON</p>
+</div>
+
+<span class="pill" id="draftCount">0 drafts</span>
+
+</div>
+
+<p class="notice">This is your website database, not an individual character card. It contains all characters saved for your website.</p>
+
+<button id="copyArchive" class="btn primary wide">Copy website JSON</button>
+<button id="downloadArchive" class="btn wide">Download website JSON</button>
+<button id="viewArchiveJSON" class="btn wide">Show JSON for manual copy</button>
+
+<p class="hint">On GitHub, open <b>tisayai-archive.json</b>, tap Edit, replace its entire contents with the copied JSON, and commit. Your public archive will update automatically after GitHub Pages rebuilds.</p>
+
+</div>
+
+<details>
+
+<summary>Backups &amp; restore</summary>
+
+<div class="stack">
+
+<button id="backup" class="btn">Download full editor backup</button>
+
+<p class="hint">A complete backup includes drafts and published records. PNG originals are stored separately.</p>
+
+<button class="btn" id="pickRestore" type="button">Import website JSON or editor backup</button>
+
+<input type="file" id="restoreInput" accept=".json,application/json" hidden>
+
+<button class="btn" id="loadWebsite">Load existing website records</button>
+
+<p class="hint">Imported website records merge into your local list; existing local records with the same IDs are retained.</p>
+
+<label class="field">Global counter API (optional)
+<input id="endpoint" placeholder="https://…">
+</label>
+
+</div>
+</details>
+
+<div class="notice">This is a browser-local editor. Export regular backups, especially before switching browsers or clearing browser data. Do not put unpublished private material in the public website database.</div>
+
+</section>
+
 </main>
 
+<footer class="foot">𒌐 TISAYAI · Character Studio</footer>
+
+</div>
+
+<dialog id="copyDialog">
+
+<div class="stack">
+
+<div class="row between">
+<h2>Website JSON</h2>
+<button id="closeCopy" class="btn">Close</button>
+</div>
+
+<p class="hint">Select and copy the entire text, then paste into tisayai-archive.json on GitHub.</p>
+
+<textarea id="copyText" readonly class="copyarea"></textarea>
+
+<button id="selectText" class="btn primary">Select all JSON</button>
+
+</div>
+
+</dialog>
+
 <script>
+
+/* TISAYAI CHARACTER STUDIO */
+
 const $=id=>document.getElementById(id);
-const list=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean):[];
-const str=v=>typeof v==='string'?v:'';
-const slug=v=>str(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-function safeURL(s,relative=false){
+const KEY="tisayai.studio.v1";
+const DATABASE="tisayai-archive.json";
+
+$("pickCard").onclick=()=>$("cardInput").click();
+$("pickPNG").onclick=()=>$("pngInput").click();
+$("pickRestore").onclick=()=>$("restoreInput").click();
+
+const str=v=>typeof v==="string"?v:"";
+
+const arr=v=>Array.isArray(v)?
+v.filter(x=>typeof x==="string").map(x=>x.trim()).filter(Boolean):
+typeof v==="string"?v.split(",").map(x=>x.trim()).filter(Boolean):[];
+
+const slug=v=>str(v).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+
+const lines=v=>str(v).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+
+function plain(v){
+
+const t=document.createElement("template");
+
+t.innerHTML=str(v);
+
+t.content.querySelectorAll("script,style").forEach(x=>x.remove());
+
+t.content.querySelectorAll("br,p,div,li").forEach(x=>x.append("\n"));
+
+return t.content.textContent.trim();
+
+}
+
+function url(s,relative=false){
+
 try{
+
 const u=new URL(s,location.href);
-if(s&&['https:','http:'].includes(u.protocol)&&(relative||/^https?:\/\//i.test(s)))return u.href;
-if(relative&&s&&u.protocol==='file:'&&!/^[a-z]+:/i.test(s))return u.href;
+
+if(s&&["http:","https:"].includes(u.protocol)&&(relative||/^https?:\/\//i.test(s)))return u.href;
+
+if(relative&&s&&u.protocol==="file:"&&!/^[a-z]+:/i.test(s))return u.href;
+
 }catch{}
-return '';
+
+return "";
+
 }
-function el(tag,cls,txt){
-const n=document.createElement(tag);
-if(cls)n.className=cls;
-if(txt!==undefined)n.textContent=txt;
+
+function el(t,c,v){
+
+const n=document.createElement(t);
+
+if(c)n.className=c;
+
+if(v!==undefined)n.textContent=v;
+
 return n;
+
 }
-function imageCover(r){
-const c=el('div','cover');
-c.append(el('div','placeholder','𒌐'));
-const url=safeURL(r.cover);
-if(url){
-const img=el('img');
-img.src=url;
-img.alt=r.name+' TCG cover';
-img.onerror=()=>img.remove();
-c.append(img);
-}
-if(r.universe)c.append(el('span','cover-label',r.universe));
-return c;
-}
-function tagLine(tags){
-const d=el('div','tags');
-list(tags).forEach(t=>d.append(el('span','tag',t)));
-return d;
-}
-function download(data,name,type='application/json'){
-const a=el('a');
-const u=URL.createObjectURL(data instanceof Blob?data:new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type}));
-a.href=u;
-a.download=name;
-document.body.append(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(u),1500);
-}
-function normalize(r={}){
+
+function normal(r={}){
+
 return {
-id:slug(r.id||r.name),
+
+id:str(r.id)||slug(r.name),
+
 name:str(r.name),
+
 subtitle:str(r.subtitle),
+
 alias:str(r.alias),
+
 universe:str(r.universe),
-category:str(r.category)||'Original',
-rating:['SFW','NSFW'].includes(r.rating)?r.rating:'SFW',
-status:['draft','published'].includes(r.status)?r.status:'draft',
+
+category:str(r.category)||"Original",
+
+rating:r.rating==="NSFW"?"NSFW":"SFW",
+
+status:r.status==="published"?"published":"draft",
+
 featured:!!r.featured,
+
 cover:str(r.cover),
-gallery:list(r.gallery),
-tags:list(r.tags),
+
+gallery:arr(r.gallery),
+
+tags:arr(r.tags),
+
 description:str(r.description),
+
 lore:str(r.lore),
-details:Array.isArray(r.details)?r.details.filter(x=>x&&typeof x==='object').map(x=>({label:str(x.label),value:str(x.value)})).filter(x=>x.label&&x.value):[],
-links:Array.from({length:4},(_,i)=>({label:str(r.links?.[i]?.label),url:str(r.links?.[i]?.url)})),
-card:r.card&&typeof r.card==='object'&&!Array.isArray(r.card)?r.card:null,
+
+details:Array.isArray(r.details)?
+r.details.filter(x=>x&&x.label&&x.value).map(x=>({label:str(x.label),value:str(x.value)})):[],
+
+links:Array.from({length:4},(_,i)=>({
+label:str(r.links?.[i]?.label),
+url:str(r.links?.[i]?.url)
+})),
+
+card:r.card&&typeof r.card==="object"&&!Array.isArray(r.card)?r.card:null,
+
 png:str(r.png),
+
 createdAt:str(r.createdAt)||new Date().toISOString(),
-accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:'#c7b899'
+
+accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:"#d4c6a9"
+
 };
+
 }
-function archive(input){
-if(!input||!Array.isArray(input.characters))throw Error('Expected an archive with a characters array.');
-const records=input.characters.map(normalize);
-if(records.some(r=>!r.id||!r.name)||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Every record needs a unique ID and name.');
-return {schema:'tisayai.archive.v1',counterEndpoint:str(input.counterEndpoint),characters:records};
+
+function parseArchive(a){
+
+if(!a||!Array.isArray(a.characters))throw Error("This is not a website database or editor backup.");
+
+const records=a.characters.filter(r=>r&&r.name&&r.id).map(normal);
+
+if(new Set(records.map(r=>r.id)).size!==records.length)throw Error("Duplicate record IDs in database.");
+
+return {
+
+schema:"tisayai.archive.v1",
+counterEndpoint:str(a.counterEndpoint),
+characters:records
+
+};
+
 }
-const localRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-const localWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
-const KEY='tisayai.studio.v1';
-let state;
-try{state=archive(localRead(KEY,{characters:[]}))}catch{state=archive({characters:[]})}
-let selected=null,card=null,editing=false;
-const pngMemory=new Map();
-function db(){
-return new Promise((res,rej)=>{
-const req=indexedDB.open('tisayai-card-files',1);
-req.onupgradeneeded=()=>req.result.createObjectStore('png');
-req.onsuccess=()=>res(req.result);
-req.onerror=()=>rej(req.error);
-});
-}
-async function pngStore(key,blob){
-pngMemory.set(key,blob);
+
+/* LOAD EXISTING EDITOR RECORDS */
+
+let state={
+schema:"tisayai.archive.v1",
+counterEndpoint:"",
+characters:[]
+};
+
+let hasLocal=false;
+
 try{
-const d=await db();
-await new Promise((res,rej)=>{
-const t=d.transaction('png','readwrite');
-t.objectStore('png').put(blob,key);
-t.oncomplete=res;
-t.onerror=()=>rej(t.error);
-});
-d.close();
-return true;
-}catch{return false}
+
+const old=localStorage.getItem(KEY);
+
+if(old){
+state=parseArchive(JSON.parse(old));
+hasLocal=true;
 }
-async function pngGet(key){
-if(pngMemory.has(key))return pngMemory.get(key);
-try{
-const d=await db();
-const v=await new Promise((res,rej)=>{
-const q=d.transaction('png').objectStore('png').get(key);
-q.onsuccess=()=>res(q.result);
-q.onerror=()=>rej(q.error);
-});
-d.close();
-return v;
-}catch{return null}
+
+}catch{}
+
+let selected=null;
+let card=null;
+let dirty=false;
+let activePNG=null;
+let view="edit";
+
+const memoryPNG=new Map();
+
+function message(text,error=false,global=false){
+
+const n=$(global?"globalStatus":"editStatus");
+
+n.textContent=text;
+
+n.classList.toggle("error",error);
+
 }
-const fields=['name','id','subtitle','alias','universe','category','rating','status','accent','cover','description','lore','png'];
-for(let i=0;i<4;i++){
-const l=el('label','','Platform '+(i+1)+' name');
-const u=el('label','','Platform '+(i+1)+' URL');
-const a=el('input'),b=el('input');
-a.id='label'+i;
-a.placeholder='Platform name';
-b.id='url'+i;
-b.placeholder='https://…';
-b.type='url';
-l.append(a);u.append(b);
-$('links').append(l,u);
-}
-function message(t,bad=false){
-$('message').textContent=t;
-$('message').classList.toggle('error',bad);
-}
+
 function persist(){
-state.counterEndpoint=$('endpoint').value.trim();
-return localWrite(KEY,state);
-}
-function formData(){
-const r={};
-fields.forEach(f=>r[f]=$(f).value.trim());
-r.id=slug(r.id||r.name);
-r.featured=$('featured').checked;
-r.tags=$('tags').value.split(',').map(x=>x.trim()).filter(Boolean);
-r.gallery=$('gallery').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
-r.details=$('details').value.split(/\n/).map(x=>{
-const i=x.indexOf(':');
-return i<0?null:{label:x.slice(0,i).trim(),value:x.slice(i+1).trim()};
-}).filter(Boolean);
-r.links=Array.from({length:4},(_,i)=>({label:$('label'+i).value.trim(),url:$('url'+i).value.trim()}));
-r.card=card;
-r.createdAt=state.characters.find(x=>x.id===selected)?.createdAt||new Date().toISOString();
-return normalize(r);
-}
-function fill(r){
-editing=false;
-selected=r?.id||null;
-const n=normalize(r||{});
-fields.forEach(f=>$(f).value=n[f]);
-$('featured').checked=n.featured;
-$('tags').value=n.tags.join(', ');
-$('gallery').value=n.gallery.join('\n');
-$('details').value=n.details.map(d=>d.label+': '+d.value).join('\n');
-n.links.forEach((l,i)=>{$('label'+i).value=l.label;$('url'+i).value=l.url});
-card=n.card;
-$('rawCard').value=card?JSON.stringify(card,null,2):'';
-$('formTitle').textContent=n.name||'New character';
-$('remove').disabled=!selected;
-message('');
-render();
-activate('identity');
-}
-function guard(){return !editing||confirm('Discard unsaved edits?')}
-function render(){
-const r=formData();
-$('editStatus').textContent=r.status==='published'?'Published':'Draft';
-$('cardStatus').textContent=card?'Card JSON attached':'No card imported';
-$('exportCard').disabled=!card;
-$('clearCard').disabled=!card;
-const c=el('div','card');
-c.append(imageCover(r));
-const body=el('div','card-body');
-body.append(el('h3','',r.name||'Character name'),el('p','subtitle',r.subtitle||'Character subtitle'),tagLine(r.tags));
-c.append(body);
-$('preview').replaceChildren(c);
-const p=$('profilePreview');
-p.replaceChildren(el('div','eyebrow',r.universe||'Universe'),el('h2','',r.name||'Character name'),el('p','muted',r.description||'Public introduction'),tagLine(r.tags));
-p.append(el('div','primary','Download V2 PNG'),el('div','secondary','Download JSON'),el('p','hint','Download counts appear on the public archive.'));
-const links=el('div','row');
-r.links.filter(l=>l.label&&l.url).forEach(l=>links.append(el('span','hint',l.label+' ↗')));
-p.append(links);
-renderRecords();
-}
-function renderRecords(){
-$('recordCount').textContent=state.characters.length;
-const s=$('find').value.toLowerCase();
-const records=state.characters.filter(r=>[r.name,r.universe,...r.tags].join(' ').toLowerCase().includes(s));
-$('records').replaceChildren();
-if(!records.length)$('records').append(el('p','hint','No matching records.'));
-records.forEach(r=>{
-const b=el('button','record '+(selected===r.id?'active':''));
-b.type='button';
-b.append(el('span','',r.name),el('span','hint',r.status));
-b.onclick=()=>{if(guard())fill(r)};
-$('records').append(b);
-});
-}
-function activate(tab){
-document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
-document.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('hidden',x.dataset.section!==tab));
-}
-$('tabs').onclick=e=>{const t=e.target.dataset.tab;if(t)activate(t)};
-$('form').addEventListener('input',()=>{editing=true;render()});
-$('form').addEventListener('submit',async e=>{
-e.preventDefault();
-const r=formData();
-if(!r.id||!r.name)return message('Enter a name and valid ID.',true);
-if(state.characters.some(x=>x.id===r.id&&x.id!==selected))return message('That record ID already exists.',true);
-if(r.cover&&!safeURL(r.cover)||r.gallery.some(x=>!safeURL(x))||r.links.some(x=>x.url&&!safeURL(x.url)||!!x.label!==!!x.url)||r.png&&!safeURL(r.png,true))return message('Check artwork, PNG and platform URLs. Every platform needs a label and URL.',true);
-if(selected&&selected!==r.id){
-const blob=await pngGet(selected);
-if(blob)await pngStore(r.id,blob);
-}
-state.characters=state.characters.filter(x=>x.id!==selected);
-state.characters.push(r);
-const ok=persist();
-fill(r);
-message(ok?'Character saved locally.':'Saved in memory only. Export a backup now.',!ok);
-});
-$('new').onclick=()=>{if(guard())fill()};
-$('find').oninput=renderRecords;
-$('remove').onclick=()=>{
-if(selected&&confirm('Remove this record?')){
-state.characters=state.characters.filter(r=>r.id!==selected);
-persist();
-fill();
-message('Record removed.');
-}
-};
-$('endpoint').value=state.counterEndpoint;
-$('endpoint').oninput=()=>{if(!persist())message('Browser storage unavailable; export a backup.',true)};
-async function importCard(file,newRecord){
-if(!file)return;
+
+state.counterEndpoint=$("endpoint").value.trim();
+
 try{
-const data=JSON.parse(await file.text());
-if(!data||typeof data!=='object'||Array.isArray(data)||data.characters)throw Error('Choose a character card JSON, not an archive.');
-if(newRecord){
+
+localStorage.setItem(KEY,JSON.stringify(state));
+
+hasLocal=true;
+
+return true;
+
+}catch{return false}
+
+}
+
+function refreshCounts(){
+
+const p=state.characters.filter(r=>r.status==="published").length;
+
+$("navCount").textContent=state.characters.length;
+
+$("publishedCount").textContent=p;
+
+$("draftCount").textContent=(state.characters.length-p)+" drafts";
+
+const u=$("universes");
+
+u.replaceChildren();
+
+[...new Set(state.characters.map(r=>r.universe).filter(Boolean))].sort().forEach(x=>{
+
+const o=el("option");
+
+o.value=x;
+
+u.append(o);
+
+});
+
+renderList();
+
+}
+
+/* NAVIGATION */
+
+function show(v){
+
+view=v;
+
+document.querySelectorAll(".view").forEach(n=>n.classList.toggle("hidden",n.id!==v));
+
+document.querySelectorAll("[data-view]").forEach(n=>n.classList.toggle("active",n.dataset.view===v));
+
+refreshCounts();
+
+window.scrollTo(0,0);
+
+}
+
+function guard(){
+
+return !dirty||confirm("Leave this unsaved character?");
+
+}
+
+document.querySelectorAll("[data-view]").forEach(b=>{
+
+b.onclick=()=>{
+
+const v=b.dataset.view;
+
+if(v==="edit"&&(view!=="edit"||selected)){
+
 if(!guard())return;
-const c=data.data||data;
-fill({name:str(c.name)||file.name.replace(/\.json$/i,''),status:'draft'});
-$('id').value=slug($('name').value);
-$('tags').value=list(c.tags).join(', ');
-}
-card=data;
-$('rawCard').value=JSON.stringify(card,null,2);
-editing=true;
-render();
-message('Card imported. Original definition retained. Save when ready.');
-}catch(e){message(e.message,true)}
-}
-$('importCard').onchange=e=>{importCard(e.target.files[0],true);e.target.value=''};
-$('cardFile').onchange=e=>{importCard(e.target.files[0],false);e.target.value=''};
-$('applyRaw').onclick=()=>{
-try{
-const parsed=JSON.parse($('rawCard').value);
-if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||parsed.characters)throw Error('Enter a character card JSON object.');
-card=parsed;
-editing=true;
-render();
-message('Raw card JSON applied. Save the character.');
-}catch(e){message(e.message,true)}
-};
-$('clearCard').onclick=()=>{
-if(confirm('Detach the original JSON?')){
-card=null;
-$('rawCard').value='';
-editing=true;
-render();
-}
-};
-$('importArchive').onchange=async e=>{
-try{
-const f=e.target.files[0];
-if(!f)return;
-const a=archive(JSON.parse(await f.text()));
-if(!guard()||!confirm('Replace local records with '+a.characters.length+' imported records?'))return;
-state=a;
-$('endpoint').value=a.counterEndpoint;
-persist();
+
 fill();
-message('Archive imported.');
-}catch(err){message(err.message,true)}
-finally{e.target.value=''}
+
+}else if(v!=="edit"&&dirty){
+
+if(!guard())return;
+
+const r=state.characters.find(x=>x.id===selected);
+
+fill(r);
+
+}
+
+show(v);
+
 };
-$('pngFile').onchange=async e=>{
+
+});
+
+/* FOUR EXTERNAL PLATFORM LINKS */
+
+for(let i=0;i<4;i++){
+
+const a=el("label","field","Platform "+(i+1)+" name");
+
+const b=el("label","field","Platform "+(i+1)+" URL");
+
+const n=el("input");
+
+const u=el("input");
+
+n.id="linkName"+i;
+
+n.placeholder="Platform name";
+
+u.id="linkURL"+i;
+
+u.placeholder="https://…";
+
+u.inputMode="url";
+
+a.append(n);
+b.append(u);
+
+$("links").append(a,b);
+
+}
+
+/* CHARACTER FORM */
+
+const fields=[
+"name",
+"subtitle",
+"alias",
+"universe",
+"category",
+"rating",
+"cover",
+"description",
+"lore",
+"png",
+"accent",
+"id"
+];
+
+function fill(r){
+
+const n=normal(r||{});
+
+selected=r?.id||null;
+
+card=n.card;
+
+activePNG=null;
+
+dirty=false;
+
+fields.forEach(k=>$(k).value=n[k]);
+
+$("tags").value=n.tags.join(", ");
+
+$("gallery").value=n.gallery.join("\n");
+
+$("details").value=n.details.map(x=>x.label+": "+x.value).join("\n");
+
+$("featured").checked=n.featured;
+
+n.links.forEach((x,i)=>{
+
+$("linkName"+i).value=x.label;
+$("linkURL"+i).value=x.url;
+
+});
+
+$("rawCard").value=card?JSON.stringify(card,null,2):"";
+
+$("editTitle").textContent=selected?"Edit "+n.name:"Import your character card";
+
+$("badge").textContent=selected?(n.status==="published"?"For website":"Draft"):"New";
+
+$("pngStatus").textContent=n.png?"PNG path saved: "+n.png:"No PNG selected.";
+
+message("");
+
+renderPreview();
+
+}
+
+function readForm(status){
+
+const r={};
+
+fields.forEach(k=>r[k]=$(k).value.trim());
+
+r.id=slug(r.id||r.name)||selected||(crypto.randomUUID?.()||Date.now().toString());
+
+r.tags=arr($("tags").value);
+
+r.gallery=lines($("gallery").value);
+
+r.details=lines($("details").value).map(x=>{
+
+const i=x.indexOf(":");
+
+return i>0?{
+label:x.slice(0,i).trim(),
+value:x.slice(i+1).trim()
+}:null;
+
+}).filter(Boolean);
+
+r.links=Array.from({length:4},(_,i)=>({
+
+label:$("linkName"+i).value.trim(),
+
+url:$("linkURL"+i).value.trim()
+
+}));
+
+r.featured=$("featured").checked;
+
+r.card=card;
+
+r.status=status;
+
+r.createdAt=state.characters.find(x=>x.id===selected)?.createdAt||new Date().toISOString();
+
+return normal(r);
+
+}
+
+/* LIVE ARTWORK PREVIEW */
+
+function cover(r){
+
+const d=el("div","cover");
+
+d.append(el("span","sigil","𒌐"));
+
+if(url(r.cover)){
+
+const im=el("img");
+
+im.src=url(r.cover);
+
+im.alt=r.name+" cover";
+
+im.onerror=()=>im.remove();
+
+d.append(im);
+
+}
+
+return d;
+
+}
+
+function renderPreview(){
+
+const r=readForm("draft");
+
+const p=$("preview");
+
+const d=el("div","stack");
+
+const t=el("div","tags");
+
+r.tags.slice(0,5).forEach(x=>t.append(el("span","tag",x)));
+
+d.append(
+el("h2","",r.name||"Your character"),
+el("p","hint",r.subtitle||r.universe||"Showcase preview"),
+t
+);
+
+p.replaceChildren(cover(r),d);
+
+$("importStatus").textContent=card?
+"✓ Original character JSON attached":
+"No character card attached. You can also create a showcase manually.";
+
+$("downloadCard").disabled=!card;
+
+}
+
+$("editForm").oninput=()=>{
+
+dirty=true;
+
+renderPreview();
+
+};
+
+/* AUTOMATIC CHARACTER CARD IMPORT */
+
+function fromCard(original,fileName){
+
+const d=original.data&&typeof original.data==="object"?original.data:original;
+
+const ext=d.extensions?.tisayai||original.tisayai||{};
+
+const pick=(...v)=>v.find(x=>typeof x==="string"&&x.trim())||"";
+
+const name=pick(d.name,original.name,fileName.replace(/\.json$/i,""));
+
+const notes=plain(pick(ext.description,d.creator_notes,original.creator_notes));
+
+const description=notes||plain(pick(d.description,original.description));
+
+const source=plain(d.description||original.description);
+
+const labeled=label=>{
+
+const m=source.match(new RegExp("^[\\s*#\\-]*"+label+"\\s*[:：]\\s*([^\\r\\n]+)","im"));
+
+return m?m[1].replace(/^[*\s]+|[*\s]+$/g,"").trim():"";
+
+};
+
+const detail=[];
+
+for(const [label,key] of [
+["Age","age"],
+["Gender","gender"],
+["Species","species"],
+["Occupation","occupation"],
+["MBTI","mbti"],
+["Height","height"]
+]){
+
+const v=ext[key]??d[key]??original[key]??labeled(label);
+
+if(typeof v==="string"&&v.trim()||typeof v==="number"){
+
+detail.push({label,value:String(v)});
+
+}
+
+}
+
+const links=Array.isArray(ext.links)?ext.links:Array.isArray(d.links)?d.links:[];
+
+return normal({
+
+name,
+
+id:slug(name)||undefined,
+
+subtitle:pick(ext.subtitle,d.subtitle,d.title,original.subtitle,labeled("Title"),labeled("Subtitle")),
+
+alias:pick(ext.alias,d.alias,original.alias,labeled("Alias")),
+
+universe:pick(ext.universe,d.universe,d.world,original.universe,labeled("Universe")),
+
+description,
+
+lore:plain(pick(ext.lore,d.lore)),
+
+cover:pick(ext.cover,d.cover,original.cover,url(d.avatar)?d.avatar:"",url(original.avatar)?original.avatar:""),
+
+gallery:arr(ext.gallery||d.gallery),
+
+tags:arr(ext.tags||d.tags||original.tags),
+
+details:Array.isArray(ext.details)?ext.details:detail,
+
+links,
+
+rating:ext.rating==="NSFW"||d.nsfw===true||original.nsfw===true||arr(d.tags).some(x=>/^nsfw$/i.test(x))?"NSFW":"SFW",
+
+card:original
+
+});
+
+}
+
+async function readJSON(f){
+
+const t=await f.text();
+
+return JSON.parse(t);
+
+}
+
+$("cardInput").onchange=async e=>{
+
 const f=e.target.files[0];
+
 if(!f)return;
-const id=formData().id;
+
 try{
-if(!id)throw Error('Enter a character name or ID first.');
-const h=new Uint8Array(await f.slice(0,8).arrayBuffer());
-if(h.join(',')!=='137,80,78,71,13,10,26,10')throw Error('File is not a valid PNG.');
-const ok=await pngStore(id,f);
-$('png').value='cards/'+id+'.png';
-editing=true;
-render();
-message(ok?'Original PNG stored locally. Export it unchanged before publishing.':'PNG retained for this session only. Export it now.',!ok);
-}catch(err){message(err.message,true)}
-finally{e.target.value=''}
+
+const original=await readJSON(f);
+
+if(Array.isArray(original?.characters)){
+
+if(!guard())return;
+
+merge(parseArchive(original));
+
+show("library");
+
+message("Website database imported into your records.",false,true);
+
+return;
+
+}
+
+if(!original||typeof original!=="object"||Array.isArray(original))throw Error("Select an original character card JSON.");
+
+if(!guard())return;
+
+const r=fromCard(original,f.name);
+
+const existing=state.characters.find(x=>x.id===r.id);
+
+if(existing&&confirm("A character with this ID already exists. Update its original card while keeping your showcase edits?")){
+
+fill({...existing,card:original});
+
+selected=existing.id;
+
+}else{
+
+fill(r);
+
+selected=null;
+
+if(existing)$("id").value=r.id+"-"+Date.now().toString(36);
+
+$("editTitle").textContent="Review "+r.name;
+
+$("badge").textContent="Imported";
+
+}
+
+card=original;
+
+$("rawCard").value=JSON.stringify(card,null,2);
+
+dirty=true;
+
+renderPreview();
+
+message("Imported! Review the auto-filled information, then save for website. The original card has not been modified.");
+
+}catch(err){
+
+message(err.message,true);
+
+}finally{
+
+e.target.value="";
+
+}
+
 };
-$('exportCard').onclick=()=>{if(card)download(card,(formData().id||'character')+'.json')};
-$('exportPNG').onclick=async()=>{
-const id=formData().id,b=await pngGet(id);
-if(b)download(b,id+'.png','image/png');
-else message('Select the original PNG first.',true);
+
+$("applyRaw").onclick=()=>{
+
+try{
+
+const x=JSON.parse($("rawCard").value);
+
+if(!x||typeof x!=="object"||Array.isArray(x)||x.characters)throw Error("Enter a single character card JSON.");
+
+card=x;
+
+dirty=true;
+
+renderPreview();
+
+message("Card JSON updated. Save to keep changes.");
+
+}catch(e){
+
+message(e.message,true);
+
+}
+
 };
-$('backup').onclick=()=>{
-if(editing&&!confirm('Export saved records only?'))return;
+
+/* DOWNLOAD FILES */
+
+function download(data,name,type="application/json"){
+
+const a=el("a");
+
+const b=data instanceof Blob?data:new Blob([typeof data==="string"?data:JSON.stringify(data,null,2)],{type});
+
+const u=URL.createObjectURL(b);
+
+a.href=u;
+
+a.download=name;
+
+document.body.append(a);
+
+a.click();
+
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(u),2000);
+
+}
+
+$("downloadCard").onclick=()=>{
+
+if(card)download(card,(slug($("name").value)||"character")+".json");
+
+};
+
+/* PRESERVE ORIGINAL V2 PNG */
+
+function db(){
+
+return new Promise((res,rej)=>{
+
+const q=indexedDB.open("tisayai-card-files",1);
+
+q.onupgradeneeded=()=>q.result.createObjectStore("png");
+
+q.onsuccess=()=>res(q.result);
+
+q.onerror=()=>rej(q.error);
+
+});
+
+}
+
+async function putPNG(id,b){
+
+memoryPNG.set(id,b);
+
+try{
+
+const d=await db();
+
+await new Promise((res,rej)=>{
+
+const t=d.transaction("png","readwrite");
+
+t.objectStore("png").put(b,id);
+
+t.oncomplete=res;
+
+t.onerror=()=>rej(t.error);
+
+});
+
+d.close();
+
+return true;
+
+}catch{return false}
+
+}
+
+async function getPNG(id){
+
+if(memoryPNG.has(id))return memoryPNG.get(id);
+
+try{
+
+const d=await db();
+
+const b=await new Promise((res,rej)=>{
+
+const q=d.transaction("png").objectStore("png").get(id);
+
+q.onsuccess=()=>res(q.result);
+
+q.onerror=()=>rej(q.error);
+
+});
+
+d.close();
+
+return b;
+
+}catch{return null}
+
+}
+
+$("pngInput").onchange=async e=>{
+
+const f=e.target.files[0];
+
+if(!f)return;
+
+try{
+
+if(!$("name").value.trim())throw Error("Enter a character name first.");
+
+const sig=new Uint8Array(await f.slice(0,8).arrayBuffer());
+
+if(sig.join(",")!=="137,80,78,71,13,10,26,10")throw Error("Select a valid PNG file.");
+
+const r=readForm("draft");
+
+$("id").value=r.id;
+
+activePNG=f;
+
+const ok=await putPNG(r.id,f);
+
+$("png").value="cards/"+r.id+".png";
+
+$("pngStatus").textContent=ok?
+"✓ Original PNG attached":
+"PNG attached for this session. Export it before closing.";
+
+dirty=true;
+
+message("PNG attached. Download it for GitHub when ready.");
+
+}catch(e){
+
+message(e.message,true);
+
+}finally{
+
+e.target.value="";
+
+}
+
+};
+
+$("exportPNG").onclick=async()=>{
+
+const r=readForm("draft");
+
+const b=activePNG||await getPNG(r.id);
+
+if(b)download(b,r.id+".png","image/png");
+
+else message("Choose the original V2 PNG first.",true);
+
+};
+
+/* SAVE CHARACTER */
+
+async function save(status){
+
+if($("rawCard").value.trim()!==(card?JSON.stringify(card,null,2):"")&&!confirm("Raw card JSON has unapplied changes. Save the last applied version?"))return;
+
+const r=readForm(status);
+
+if(!r.name){
+
+message("Enter a character name.",true);
+
+return;
+
+}
+
+if(state.characters.some(x=>x.id===r.id&&x.id!==selected)){
+
+message("A character with this ID already exists. Change the Record ID under optional details.",true);
+
+return;
+
+}
+
+if(r.cover&&!url(r.cover)||r.gallery.some(x=>!url(x))||r.png&&!url(r.png,true)||r.links.some(x=>!!x.label!==!!x.url||(x.url&&!url(x.url)))){
+
+message("Check your image URLs, PNG path and platform links.",true);
+
+return;
+
+}
+
+const old=selected;
+
+if(activePNG){
+
+await putPNG(r.id,activePNG);
+
+}else if(old&&old!==r.id){
+
+const b=await getPNG(old);
+
+if(b)await putPNG(r.id,b);
+
+}
+
+state.characters=state.characters.filter(x=>x.id!==old);
+
+state.characters.push(r);
+
+const ok=persist();
+
+fill(r);
+
+refreshCounts();
+
+if(status==="published"){
+
+show("publish");
+
+message(ok?
+"Saved! Copy the website JSON below and update GitHub.":
+"Saved in memory only. Copy website JSON and download a backup now.",!ok,true);
+
+}else{
+
+message(ok?
+"Draft saved. It will not appear on the website.":
+"Draft retained in memory only. Download a backup.",!ok);
+
+}
+
+}
+
+$("editForm").onsubmit=e=>{
+
+e.preventDefault();
+
+save("published");
+
+};
+
+$("draft").onclick=()=>save("draft");
+
+/* SAVED CHARACTER LIBRARY */
+
+function renderList(){
+
+const q=$("search").value.trim().toLowerCase();
+
+const d=$("recordList");
+
+d.replaceChildren();
+
+const rows=state.characters.filter(r=>[r.name,r.universe,...r.tags].join(" ").toLowerCase().includes(q));
+
+if(!rows.length)d.append(el("p","empty","No saved characters yet."));
+
+rows.forEach(r=>{
+
+const row=el("div","row");
+
+const b=el("button","record");
+
+const t=el("div","record-text");
+
+const rm=el("button","btn danger","Delete");
+
+t.append(el("strong","",r.name),el("span","hint",r.universe||r.subtitle));
+
+b.append(cover(r),t,el("span","pill",r.status==="published"?"For website":"Draft"));
+
+b.onclick=()=>{
+
+if(guard()){
+
+fill(r);
+
+show("edit");
+
+}
+
+};
+
+rm.onclick=()=>{
+
+if(confirm("Remove "+r.name+" from your local editor and next website export?")){
+
+state.characters=state.characters.filter(x=>x.id!==r.id);
+
 persist();
-download(state,'tisayai-backup.json');
+
+if(selected===r.id)fill();
+
+refreshCounts();
+
+}
+
 };
-$('exportArchive').onclick=()=>{
-if(editing&&!confirm('Export saved records only?'))return;
-persist();
-const published=state.characters.filter(r=>r.status==='published');
-download({...state,characters:published},'tisayai-archive.json');
-message('Exported '+published.length+' published records. Put tisayai-archive.json beside tisayai-archive.html.');
-};
+
+row.append(b,rm);
+
+d.append(row);
+
+});
+
+}
+
+$("search").oninput=renderList;
+
+$("newCharacter").onclick=()=>{
+
 fill();
+
+show("edit");
+
+};
+
+/* WEBSITE DATABASE EXPORT */
+
+function websiteJSON(){
+
+return {
+
+schema:"tisayai.archive.v1",
+
+counterEndpoint:$("endpoint").value.trim(),
+
+characters:state.characters.filter(r=>r.status==="published")
+
+};
+
+}
+
+function showJSON(){
+
+$("copyText").value=JSON.stringify(websiteJSON(),null,2);
+
+$("copyDialog").showModal();
+
+$("copyText").focus();
+
+$("copyText").select();
+
+}
+
+$("viewArchiveJSON").onclick=showJSON;
+
+$("copyArchive").onclick=async()=>{
+
+const text=JSON.stringify(websiteJSON(),null,2);
+
+try{
+
+await navigator.clipboard.writeText(text);
+
+message("Copied website JSON. Paste into tisayai-archive.json on GitHub.",false,true);
+
+}catch{
+
+showJSON();
+
+}
+
+};
+
+$("selectText").onclick=()=>{
+
+$("copyText").focus();
+
+$("copyText").select();
+
+$("copyText").setSelectionRange(0,$("copyText").value.length);
+
+};
+
+$("closeCopy").onclick=()=>$("copyDialog").close();
+
+$("downloadArchive").onclick=()=>{
+
+download(websiteJSON(),DATABASE);
+
+message("Downloaded "+websiteJSON().characters.length+" website records.",false,true);
+
+};
+
+/* BACKUP AND RESTORE */
+
+$("backup").onclick=()=>{
+
+download({...state,counterEndpoint:$("endpoint").value.trim()},"tisayai-backup.json");
+
+};
+
+function merge(a){
+
+const map=new Map(state.characters.map(r=>[r.id,r]));
+
+a.characters.forEach(r=>{
+
+if(!map.has(r.id))map.set(r.id,r);
+
+});
+
+state.characters=[...map.values()];
+
+if(!$("endpoint").value&&a.counterEndpoint)$("endpoint").value=a.counterEndpoint;
+
+persist();
+
+refreshCounts();
+
+}
+
+$("restoreInput").onchange=async e=>{
+
+try{
+
+const f=e.target.files[0];
+
+if(!f)return;
+
+merge(parseArchive(await readJSON(f)));
+
+message("Records imported. Existing local records preserved.",false,true);
+
+}catch(err){
+
+message(err.message,true,true);
+
+}finally{
+
+e.target.value="";
+
+}
+
+};
+
+async function loadWebsite(){
+
+const res=await fetch(DATABASE,{cache:"no-cache"});
+
+if(!res.ok)throw Error("Website database not found.");
+
+merge(parseArchive(await res.json()));
+
+}
+
+$("loadWebsite").onclick=async()=>{
+
+try{
+
+await loadWebsite();
+
+message("Existing website records loaded.",false,true);
+
+}catch(e){
+
+message(e.message,true,true);
+
+}
+
+};
+
+$("endpoint").value=state.counterEndpoint;
+
+$("endpoint").onchange=persist;
+
+fill();
+
+refreshCounts();
+
+if(!hasLocal)loadWebsite().catch(()=>{});
+
 </script>
+
 </body>
 </html>
