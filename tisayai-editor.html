@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TISAYAI · Character Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1d;--line:#30302e;--gold:#c7b899;--ivory:#eeeae1;--muted:#a39f96;--radius:16px;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1c1915 0,transparent 35%),var(--bg);color:var(--ivory);font-size:16px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:var(--gold);text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.02}
+h2{font-size:1.7rem}
+h3{font-size:1.25rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.muted,.hint{color:var(--muted)}
+.hint{font-size:.83rem;line-height:1.45}
+.header{position:sticky;top:0;z-index:10;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:#0b0b0cf2;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font:1.38rem Georgia,serif;letter-spacing:.18em;color:var(--ivory);white-space:nowrap}
+.mark{color:var(--gold);font-size:2rem;line-height:1}
+.wrap{max-width:1450px;margin:auto;padding:34px clamp(16px,4vw,52px) 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.primary,.secondary,.quiet,.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:9px;border:1px solid var(--line);font-size:.9rem;font-weight:600;text-align:center}
+.primary{background:var(--gold);color:#181510;border-color:var(--gold)}
+.secondary{background:var(--panel2);color:var(--ivory)}
+.quiet{background:transparent;color:var(--muted)}
+.chip{background:transparent;color:var(--muted);padding:7px 13px;border-radius:999px;font-size:.78rem}
+.chip.active{background:var(--gold);color:#171410;border-color:var(--gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+label{display:grid;gap:7px;font-size:.87rem;color:var(--gold)}
+input:not([type=checkbox]),textarea,select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);background:#0e0e10;border-radius:8px}
+textarea{resize:vertical;min-height:100px}
+input[type=file]{font-size:.8rem}
+input[type=checkbox]{accent-color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{display:inline-flex;padding:4px 10px;border:1px solid #49443b;border-radius:999px;font-size:.76rem;color:var(--gold)}
+.cover{aspect-ratio:2/3;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#38302b,#171617 65%);display:grid;place-items:center;border-radius:12px}
+.cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.placeholder{font:4rem Georgia,serif;color:#766b57;text-align:center}
+.cover-label{position:absolute;top:12px;left:12px;background:#101012db;border:1px solid #6c6250;padding:5px 9px;text-transform:uppercase;font-size:.65rem;letter-spacing:.12em;color:var(--gold);max-width:90%}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.card .cover{border-radius:0}
+.card-body{padding:15px;display:grid;gap:8px}
+.subtitle{font-size:.84rem;color:var(--muted)}
+.divider{border:0;border-top:1px solid var(--line);margin:4px 0}
+.hidden,[hidden]{display:none!important}
+.notice{border:1px solid #655943;border-radius:10px;padding:12px 14px;background:#1d1912;color:var(--gold);font-size:.85rem}
+.error{color:#efada6!important}
+.status{min-height:1.4em;font-size:.85rem;color:var(--gold)}
+.foot{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{font-size:.76rem;color:var(--gold);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+.studio{display:grid;grid-template-columns:minmax(210px,260px) minmax(340px,1fr) minmax(210px,300px);gap:20px;align-items:start}
+.record{display:flex;justify-content:space-between;width:100%;gap:8px;background:#19191a;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left;align-items:center}
+.record.active{border-color:var(--gold);color:var(--gold)}
+.records{display:grid;gap:7px;max-height:430px;overflow:auto}
+.section-nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+@media(max-width:1050px){.studio{grid-template-columns:220px 1fr}.studio>aside:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.studio>aside:last-child .cover{max-width:250px}}
+@media(max-width:720px){.studio{display:flex;flex-direction:column}.studio>*{width:100%}.studio>aside:last-child{display:flex;flex-direction:column}.records{max-height:190px}.fields{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}.header{padding:13px 16px;flex-wrap:wrap}.brand{font-size:1.15rem}.wrap{padding-top:24px}}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="tisayai-archive.html"><span class="mark">𒌐</span>TISAY AI</a>
+<div class="row"><span class="pill">LOCAL STUDIO</span><a class="quiet" href="tisayai-archive.html">Archive preview</a></div>
+</header>
+
+<main class="wrap">
+<div class="section-title">
+<div><div class="eyebrow">Creator tools / 01</div><h1>Character Studio</h1><p class="muted">Create, curate and export your character archive.</p></div>
+<div class="row"><button id="new" class="secondary">+ New character</button><button id="exportArchive" class="primary">Export published archive</button></div>
+</div>
+<div class="notice" style="margin-bottom:20px">Local workspace. Export backups before clearing browser data. Keep this editor private; do not publish it as an authenticated admin panel.</div>
+
+<div class="studio">
+<aside class="panel stack">
+<div class="section-title"><div><div class="eyebrow">Collection</div><h2>Records</h2></div><span id="recordCount" class="pill">0</span></div>
+<input id="find" placeholder="Find a character…">
+<div id="records" class="records"></div>
+<hr class="divider">
+<label>Import character card JSON<input id="importCard" type="file" accept=".json,application/json"></label>
+<label>Import archive / backup<input id="importArchive" type="file" accept=".json,application/json"></label>
+<button id="backup" class="secondary">Export complete backup</button>
+<p class="hint">Backups include draft records and JSON definitions. Original PNGs are exported separately.</p>
+<label>Optional global counter API<input id="endpoint" placeholder="https://…/downloads"></label>
+<p class="hint">Leave empty for now. The website will use clearly labeled local test counters.</p>
+</aside>
+
+<section class="panel stack">
+<div class="section-title"><div><div class="eyebrow">Record editor</div><h2 id="formTitle">New character</h2></div><span class="pill" id="editStatus">Draft</span></div>
+<div class="section-nav row" id="tabs">
+<button class="chip active" data-tab="identity">Identity</button>
+<button class="chip" data-tab="art">Artwork</button>
+<button class="chip" data-tab="story">Profile</button>
+<button class="chip" data-tab="files">Files & links</button>
+</div>
+
+<form id="form" class="stack" novalidate>
+<section class="fields tab" data-section="identity">
+<label>Character name *<input id="name" required placeholder="Malak"></label>
+<label>Record ID<input id="id" placeholder="Auto-generated"></label>
+<label>Subtitle<input id="subtitle" placeholder="The Archimp Demonlord"></label>
+<label>Alias<input id="alias"></label>
+<label>Universe<input id="universe" placeholder="Helter Skelter"></label>
+<label>Category<select id="category"><option>Original</option><option>World / Group</option><option>Collaboration</option><option>Gift</option></select></label>
+<label class="full">Tags (comma separated)<input id="tags" placeholder="Fantasy, Demon, Villain"></label>
+<label>Content rating<select id="rating"><option>SFW</option><option>NSFW</option></select></label>
+<label>Publication status<select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+<label>Featured character<span><input id="featured" type="checkbox"> Include in featured collection</span></label>
+<label>Accent color<input id="accent" type="color" value="#c7b899"></label>
+</section>
+
+<section class="fields tab hidden" data-section="art">
+<label class="full">TCG cover URL (ImgChest direct image)<input id="cover" type="url" placeholder="https://…/cover.png"><span class="hint">The complete cover is displayed without cropping its artwork, frame or text.</span></label>
+<label class="full">Gallery URLs (one per line)<textarea id="gallery" placeholder="https://…/artwork.png"></textarea></label>
+</section>
+
+<section class="fields tab hidden" data-section="story">
+<label class="full">Public character introduction<textarea id="description"></textarea></label>
+<label class="full">Lore & worldbuilding<textarea id="lore" rows="6"></textarea></label>
+<label class="full">Character details (one label: value per line)<textarea id="details" placeholder="Occupation: Lord Justice&#10;MBTI: ENTP&#10;Age: 38"></textarea></label>
+</section>
+
+<section class="fields tab hidden" data-section="files">
+<div class="full stack">
+<h3>Character card files</h3>
+<p class="hint">Your original bot definition remains separate from the public character profile.</p>
+<label>Import or replace card JSON<input id="cardFile" type="file" accept=".json,application/json"></label>
+<div class="row"><span id="cardStatus" class="pill">No card imported</span><button type="button" class="secondary" id="exportCard">Export card JSON</button><button type="button" class="quiet" id="clearCard">Remove</button></div>
+
+<details>
+<summary style="cursor:pointer;color:var(--gold)">Advanced · edit card JSON</summary>
+<div class="stack" style="margin-top:12px">
+<label>Raw character card JSON<textarea id="rawCard" spellcheck="false" rows="12" placeholder="Paste or import a card definition…"></textarea></label>
+<button type="button" class="secondary" id="applyRaw">Apply raw JSON</button>
+<p class="hint">Apply your JSON changes, then save the character.</p>
+</div>
+</details>
+
+<label>Original V2 PNG<input id="pngFile" type="file" accept=".png,image/png"></label>
+<label>Published V2 PNG path or URL<input id="png" placeholder="cards/malak.png"></label>
+<p class="hint">Export the original PNG unchanged and upload it to the cards folder on GitHub. A direct file URL is also supported.</p>
+<button type="button" class="secondary" id="exportPNG">Export original PNG</button>
+<hr class="divider">
+<h3>External platforms</h3>
+<p class="hint">Four optional links appear as understated text beneath the site's primary download buttons.</p>
+<div class="fields" id="links"></div>
+</div>
+</section>
+
+<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:16px">
+<button type="button" id="remove" class="quiet" style="color:#d69b93">Delete record</button>
+<button class="primary" type="submit">Save character</button>
+</div>
+</form>
+<div id="message" role="status" class="status"></div>
+</section>
+
+<aside class="stack">
+<section class="panel stack"><div class="eyebrow">Live TCG cover preview</div><div id="preview"></div><p class="hint">Paste a direct image URL to preview your cover.</p></section>
+<section class="panel stack"><h3>Profile preview</h3><div id="profilePreview" class="stack"></div></section>
+</aside>
+</div>
+
+<footer class="foot" style="margin-top:30px"><span>𒌐 TISAYAI · Character Studio</span><span>Archive schema v1</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const list=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean):[];
+const str=v=>typeof v==='string'?v:'';
+const slug=v=>str(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function safeURL(s,relative=false){
+try{
+const u=new URL(s,location.href);
+if(s&&['https:','http:'].includes(u.protocol)&&(relative||/^https?:\/\//i.test(s)))return u.href;
+if(relative&&s&&u.protocol==='file:'&&!/^[a-z]+:/i.test(s))return u.href;
+}catch{}
+return '';
+}
+function el(tag,cls,txt){
+const n=document.createElement(tag);
+if(cls)n.className=cls;
+if(txt!==undefined)n.textContent=txt;
+return n;
+}
+function imageCover(r){
+const c=el('div','cover');
+c.append(el('div','placeholder','𒌐'));
+const url=safeURL(r.cover);
+if(url){
+const img=el('img');
+img.src=url;
+img.alt=r.name+' TCG cover';
+img.onerror=()=>img.remove();
+c.append(img);
+}
+if(r.universe)c.append(el('span','cover-label',r.universe));
+return c;
+}
+function tagLine(tags){
+const d=el('div','tags');
+list(tags).forEach(t=>d.append(el('span','tag',t)));
+return d;
+}
+function download(data,name,type='application/json'){
+const a=el('a');
+const u=URL.createObjectURL(data instanceof Blob?data:new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type}));
+a.href=u;
+a.download=name;
+document.body.append(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+function normalize(r={}){
+return {
+id:slug(r.id||r.name),
+name:str(r.name),
+subtitle:str(r.subtitle),
+alias:str(r.alias),
+universe:str(r.universe),
+category:str(r.category)||'Original',
+rating:['SFW','NSFW'].includes(r.rating)?r.rating:'SFW',
+status:['draft','published'].includes(r.status)?r.status:'draft',
+featured:!!r.featured,
+cover:str(r.cover),
+gallery:list(r.gallery),
+tags:list(r.tags),
+description:str(r.description),
+lore:str(r.lore),
+details:Array.isArray(r.details)?r.details.filter(x=>x&&typeof x==='object').map(x=>({label:str(x.label),value:str(x.value)})).filter(x=>x.label&&x.value):[],
+links:Array.from({length:4},(_,i)=>({label:str(r.links?.[i]?.label),url:str(r.links?.[i]?.url)})),
+card:r.card&&typeof r.card==='object'&&!Array.isArray(r.card)?r.card:null,
+png:str(r.png),
+createdAt:str(r.createdAt)||new Date().toISOString(),
+accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:'#c7b899'
+};
+}
+function archive(input){
+if(!input||!Array.isArray(input.characters))throw Error('Expected an archive with a characters array.');
+const records=input.characters.map(normalize);
+if(records.some(r=>!r.id||!r.name)||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Every record needs a unique ID and name.');
+return {schema:'tisayai.archive.v1',counterEndpoint:str(input.counterEndpoint),characters:records};
+}
+const localRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const localWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const KEY='tisayai.studio.v1';
+let state;
+try{state=archive(localRead(KEY,{characters:[]}))}catch{state=archive({characters:[]})}
+let selected=null,card=null,editing=false;
+const pngMemory=new Map();
+function db(){
+return new Promise((res,rej)=>{
+const req=indexedDB.open('tisayai-card-files',1);
+req.onupgradeneeded=()=>req.result.createObjectStore('png');
+req.onsuccess=()=>res(req.result);
+req.onerror=()=>rej(req.error);
+});
+}
+async function pngStore(key,blob){
+pngMemory.set(key,blob);
+try{
+const d=await db();
+await new Promise((res,rej)=>{
+const t=d.transaction('png','readwrite');
+t.objectStore('png').put(blob,key);
+t.oncomplete=res;
+t.onerror=()=>rej(t.error);
+});
+d.close();
+return true;
+}catch{return false}
+}
+async function pngGet(key){
+if(pngMemory.has(key))return pngMemory.get(key);
+try{
+const d=await db();
+const v=await new Promise((res,rej)=>{
+const q=d.transaction('png').objectStore('png').get(key);
+q.onsuccess=()=>res(q.result);
+q.onerror=()=>rej(q.error);
+});
+d.close();
+return v;
+}catch{return null}
+}
+const fields=['name','id','subtitle','alias','universe','category','rating','status','accent','cover','description','lore','png'];
+for(let i=0;i<4;i++){
+const l=el('label','','Platform '+(i+1)+' name');
+const u=el('label','','Platform '+(i+1)+' URL');
+const a=el('input'),b=el('input');
+a.id='label'+i;
+a.placeholder='Platform name';
+b.id='url'+i;
+b.placeholder='https://…';
+b.type='url';
+l.append(a);u.append(b);
+$('links').append(l,u);
+}
+function message(t,bad=false){
+$('message').textContent=t;
+$('message').classList.toggle('error',bad);
+}
+function persist(){
+state.counterEndpoint=$('endpoint').value.trim();
+return localWrite(KEY,state);
+}
+function formData(){
+const r={};
+fields.forEach(f=>r[f]=$(f).value.trim());
+r.id=slug(r.id||r.name);
+r.featured=$('featured').checked;
+r.tags=$('tags').value.split(',').map(x=>x.trim()).filter(Boolean);
+r.gallery=$('gallery').value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+r.details=$('details').value.split(/\n/).map(x=>{
+const i=x.indexOf(':');
+return i<0?null:{label:x.slice(0,i).trim(),value:x.slice(i+1).trim()};
+}).filter(Boolean);
+r.links=Array.from({length:4},(_,i)=>({label:$('label'+i).value.trim(),url:$('url'+i).value.trim()}));
+r.card=card;
+r.createdAt=state.characters.find(x=>x.id===selected)?.createdAt||new Date().toISOString();
+return normalize(r);
+}
+function fill(r){
+editing=false;
+selected=r?.id||null;
+const n=normalize(r||{});
+fields.forEach(f=>$(f).value=n[f]);
+$('featured').checked=n.featured;
+$('tags').value=n.tags.join(', ');
+$('gallery').value=n.gallery.join('\n');
+$('details').value=n.details.map(d=>d.label+': '+d.value).join('\n');
+n.links.forEach((l,i)=>{$('label'+i).value=l.label;$('url'+i).value=l.url});
+card=n.card;
+$('rawCard').value=card?JSON.stringify(card,null,2):'';
+$('formTitle').textContent=n.name||'New character';
+$('remove').disabled=!selected;
+message('');
+render();
+activate('identity');
+}
+function guard(){return !editing||confirm('Discard unsaved edits?')}
+function render(){
+const r=formData();
+$('editStatus').textContent=r.status==='published'?'Published':'Draft';
+$('cardStatus').textContent=card?'Card JSON attached':'No card imported';
+$('exportCard').disabled=!card;
+$('clearCard').disabled=!card;
+const c=el('div','card');
+c.append(imageCover(r));
+const body=el('div','card-body');
+body.append(el('h3','',r.name||'Character name'),el('p','subtitle',r.subtitle||'Character subtitle'),tagLine(r.tags));
+c.append(body);
+$('preview').replaceChildren(c);
+const p=$('profilePreview');
+p.replaceChildren(el('div','eyebrow',r.universe||'Universe'),el('h2','',r.name||'Character name'),el('p','muted',r.description||'Public introduction'),tagLine(r.tags));
+p.append(el('div','primary','Download V2 PNG'),el('div','secondary','Download JSON'),el('p','hint','Download counts appear on the public archive.'));
+const links=el('div','row');
+r.links.filter(l=>l.label&&l.url).forEach(l=>links.append(el('span','hint',l.label+' ↗')));
+p.append(links);
+renderRecords();
+}
+function renderRecords(){
+$('recordCount').textContent=state.characters.length;
+const s=$('find').value.toLowerCase();
+const records=state.characters.filter(r=>[r.name,r.universe,...r.tags].join(' ').toLowerCase().includes(s));
+$('records').replaceChildren();
+if(!records.length)$('records').append(el('p','hint','No matching records.'));
+records.forEach(r=>{
+const b=el('button','record '+(selected===r.id?'active':''));
+b.type='button';
+b.append(el('span','',r.name),el('span','hint',r.status));
+b.onclick=()=>{if(guard())fill(r)};
+$('records').append(b);
+});
+}
+function activate(tab){
+document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+document.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('hidden',x.dataset.section!==tab));
+}
+$('tabs').onclick=e=>{const t=e.target.dataset.tab;if(t)activate(t)};
+$('form').addEventListener('input',()=>{editing=true;render()});
+$('form').addEventListener('submit',async e=>{
+e.preventDefault();
+const r=formData();
+if(!r.id||!r.name)return message('Enter a name and valid ID.',true);
+if(state.characters.some(x=>x.id===r.id&&x.id!==selected))return message('That record ID already exists.',true);
+if(r.cover&&!safeURL(r.cover)||r.gallery.some(x=>!safeURL(x))||r.links.some(x=>x.url&&!safeURL(x.url)||!!x.label!==!!x.url)||r.png&&!safeURL(r.png,true))return message('Check artwork, PNG and platform URLs. Every platform needs a label and URL.',true);
+if(selected&&selected!==r.id){
+const blob=await pngGet(selected);
+if(blob)await pngStore(r.id,blob);
+}
+state.characters=state.characters.filter(x=>x.id!==selected);
+state.characters.push(r);
+const ok=persist();
+fill(r);
+message(ok?'Character saved locally.':'Saved in memory only. Export a backup now.',!ok);
+});
+$('new').onclick=()=>{if(guard())fill()};
+$('find').oninput=renderRecords;
+$('remove').onclick=()=>{
+if(selected&&confirm('Remove this record?')){
+state.characters=state.characters.filter(r=>r.id!==selected);
+persist();
+fill();
+message('Record removed.');
+}
+};
+$('endpoint').value=state.counterEndpoint;
+$('endpoint').oninput=()=>{if(!persist())message('Browser storage unavailable; export a backup.',true)};
+async function importCard(file,newRecord){
+if(!file)return;
+try{
+const data=JSON.parse(await file.text());
+if(!data||typeof data!=='object'||Array.isArray(data)||data.characters)throw Error('Choose a character card JSON, not an archive.');
+if(newRecord){
+if(!guard())return;
+const c=data.data||data;
+fill({name:str(c.name)||file.name.replace(/\.json$/i,''),status:'draft'});
+$('id').value=slug($('name').value);
+$('tags').value=list(c.tags).join(', ');
+}
+card=data;
+$('rawCard').value=JSON.stringify(card,null,2);
+editing=true;
+render();
+message('Card imported. Original definition retained. Save when ready.');
+}catch(e){message(e.message,true)}
+}
+$('importCard').onchange=e=>{importCard(e.target.files[0],true);e.target.value=''};
+$('cardFile').onchange=e=>{importCard(e.target.files[0],false);e.target.value=''};
+$('applyRaw').onclick=()=>{
+try{
+const parsed=JSON.parse($('rawCard').value);
+if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||parsed.characters)throw Error('Enter a character card JSON object.');
+card=parsed;
+editing=true;
+render();
+message('Raw card JSON applied. Save the character.');
+}catch(e){message(e.message,true)}
+};
+$('clearCard').onclick=()=>{
+if(confirm('Detach the original JSON?')){
+card=null;
+$('rawCard').value='';
+editing=true;
+render();
+}
+};
+$('importArchive').onchange=async e=>{
+try{
+const f=e.target.files[0];
+if(!f)return;
+const a=archive(JSON.parse(await f.text()));
+if(!guard()||!confirm('Replace local records with '+a.characters.length+' imported records?'))return;
+state=a;
+$('endpoint').value=a.counterEndpoint;
+persist();
+fill();
+message('Archive imported.');
+}catch(err){message(err.message,true)}
+finally{e.target.value=''}
+};
+$('pngFile').onchange=async e=>{
+const f=e.target.files[0];
+if(!f)return;
+const id=formData().id;
+try{
+if(!id)throw Error('Enter a character name or ID first.');
+const h=new Uint8Array(await f.slice(0,8).arrayBuffer());
+if(h.join(',')!=='137,80,78,71,13,10,26,10')throw Error('File is not a valid PNG.');
+const ok=await pngStore(id,f);
+$('png').value='cards/'+id+'.png';
+editing=true;
+render();
+message(ok?'Original PNG stored locally. Export it unchanged before publishing.':'PNG retained for this session only. Export it now.',!ok);
+}catch(err){message(err.message,true)}
+finally{e.target.value=''}
+};
+$('exportCard').onclick=()=>{if(card)download(card,(formData().id||'character')+'.json')};
+$('exportPNG').onclick=async()=>{
+const id=formData().id,b=await pngGet(id);
+if(b)download(b,id+'.png','image/png');
+else message('Select the original PNG first.',true);
+};
+$('backup').onclick=()=>{
+if(editing&&!confirm('Export saved records only?'))return;
+persist();
+download(state,'tisayai-backup.json');
+};
+$('exportArchive').onclick=()=>{
+if(editing&&!confirm('Export saved records only?'))return;
+persist();
+const published=state.characters.filter(r=>r.status==='published');
+download({...state,characters:published},'tisayai-archive.json');
+message('Exported '+published.length+' published records. Put tisayai-archive.json beside tisayai-archive.html.');
+};
+fill();
+</script>
+</body>
+</html>
