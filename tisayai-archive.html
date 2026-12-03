@@ -2,685 +2,757 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TISAYAI · The Archive</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1d;--line:#30302e;--gold:#c7b899;--ivory:#eeeae1;--muted:#a39f96;--radius:16px;font-family:Arial,Helvetica,sans-serif}
+:root{color-scheme:dark;--bg:#0b0b0c;--surface:#141414;--gold:#c7b899;--line:#39352e;--text:#eeeae1;--muted:#aaa69e;font-family:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1c1915 0,transparent 35%),var(--bg);color:var(--ivory);font-size:16px;line-height:1.5}
-button,input,textarea,select{font:inherit;color:inherit}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at top,#201b15,#0b0b0c 42%);min-height:100vh;font-size:16px}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 a{color:var(--gold);text-decoration:none}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
-h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.02;letter-spacing:-.035em}
-h2{font-size:1.7rem}
-h3{font-size:1.25rem;line-height:1.2}
-.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-weight:700}
-.muted,.hint{color:var(--muted)}
-.hint{font-size:.83rem;line-height:1.45}
-.header{position:sticky;top:0;z-index:10;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:#0b0b0cf2;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:12px;font:1.38rem Georgia,serif;letter-spacing:.18em;color:var(--ivory);white-space:nowrap}
-.mark{color:var(--gold);font-size:2rem;line-height:1}
-.header nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.wrap{max-width:1450px;margin:auto;padding:34px clamp(16px,4vw,52px) 60px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.primary,.secondary,.quiet,.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:9px;border:1px solid var(--line);font-size:.9rem;font-weight:600;text-align:center}
-.primary{background:var(--gold);color:#181510;border-color:var(--gold)}
-.secondary{background:var(--panel2);color:var(--ivory)}
-.quiet{background:transparent;color:var(--muted)}
-.chip{background:transparent;color:var(--muted);padding:7px 13px;border-radius:999px;font-size:.78rem}
-.chip.active{background:var(--gold);color:#171410;border-color:var(--gold)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.stack{display:grid;gap:16px}
-label{display:grid;gap:7px;font-size:.87rem;color:var(--gold)}
-input,textarea,select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);background:#0e0e10;border-radius:8px}
-.tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{display:inline-flex;padding:4px 10px;border:1px solid #49443b;border-radius:999px;font-size:.76rem;color:var(--gold)}
-.cover{aspect-ratio:2/3;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#38302b,#171617 65%);display:grid;place-items:center;border:1px solid var(--line);border-radius:12px}
-.cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
-.placeholder{font:4rem Georgia,serif;color:#766b57;text-align:center}
-.cover-label{position:absolute;top:12px;left:12px;background:#101012db;border:1px solid #6c6250;padding:5px 9px;text-transform:uppercase;font-size:.65rem;letter-spacing:.12em;color:var(--gold);max-width:90%}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s;padding:0}
-.card .cover{border:0;border-radius:0;width:100%}
-.card-body{padding:15px;display:grid;gap:8px;width:100%}
-.card .subtitle{font-size:.84rem;color:var(--muted)}
-.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card h3{text-transform:uppercase;color:var(--gold);overflow-wrap:anywhere}
-.divider{border:0;border-top:1px solid var(--line);margin:4px 0}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+.eyebrow{color:var(--gold);font-size:.7rem;text-transform:uppercase;letter-spacing:.22em;line-height:1.6}
+.muted{color:var(--muted)}
 .hidden,[hidden]{display:none!important}
-.notice{border:1px solid #655943;border-radius:10px;padding:12px 14px;background:#1d1912;color:var(--gold);font-size:.85rem}
-.error{color:#efada6}
-.status{min-height:1.4em;font-size:.85rem;color:var(--gold)}
-.foot{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.empty{padding:50px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-.pill{font-size:.76rem;color:var(--gold);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
-.search{position:relative}
-.search input{padding-left:36px}
-.search:before{content:'⌕';position:absolute;left:12px;top:5px;font-size:1.6rem;color:var(--muted)}
-.hero{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:32px;min-height:360px;padding:35px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 75% 20%,#30291f,#151416 55%)}
-.hero-copy{display:grid;gap:22px;max-width:700px}
-.hero h1{font-size:clamp(2.4rem,6vw,5.2rem)}
-.hero-copy p{max-width:550px}
-.hero-art{display:grid;place-items:center;align-content:center;gap:20px;min-height:280px}
-.hero-art:has(.cover){cursor:pointer}
-.hero-art .cover{width:100%;max-width:300px;box-shadow:0 20px 50px #0008}
-.hero-mark{font:8rem Georgia,serif;color:var(--gold)}
-.hero-stats{display:flex;gap:35px}
-.hero-stats div{display:grid;gap:4px}
-.hero-stats strong{font:2rem Georgia,serif;color:var(--gold)}
-.hero-stats span{font-size:.8rem;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.cards .empty,.collections-grid .empty{grid-column:1/-1}
-.collection{display:grid;gap:10px;text-align:left;overflow:hidden;padding:0 0 20px}
-.collection>h2,.collection>p,.collection>.eyebrow{margin:0 20px}
-.collections-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.collection-art{height:190px;background:radial-gradient(ellipse,#312a22,#181619);overflow:hidden;display:grid;place-items:center}
-.collection-art img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
-.summon{text-align:center;max-width:680px;margin:auto;display:grid;justify-items:center;gap:20px;padding:40px 18px}
-.summon-mark{font:6rem Georgia,serif;color:var(--gold);line-height:1}
-.summon .card{max-width:270px;margin:auto}
-.profile-grid{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:28px;align-items:start}
-.profile-grid .primary{background:var(--accent);border-color:var(--accent);color:#141212}
-.profile-grid .primary,.profile-grid .secondary{width:100%;padding:15px}
-.external-links{display:flex;gap:12px;flex-wrap:wrap}
-.external-links a{font-size:.78rem;color:var(--muted);border-bottom:1px solid #3c3933}
-.external-links a:hover{color:var(--gold)}
-.prose{white-space:pre-wrap;overflow-wrap:anywhere}
-.detail{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line)}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.gallery-image{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#161616}
-.gallery-image img{width:100%;height:100%;object-fit:contain}
-dialog{background:#111;border:1px solid var(--line);border-radius:12px;padding:12px;max-width:95vw;max-height:92vh;color:var(--ivory)}
-dialog::backdrop{background:#000d}
-dialog img{display:block;max-width:90vw;max-height:78vh;object-fit:contain;margin:auto}
-nav button.active{color:var(--gold);border-color:var(--gold)}
-@media(max-width:950px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:25px}.collections-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){
-.header{align-items:flex-start;padding:13px 16px;gap:12px;flex-wrap:wrap}
-.brand{font-size:1.12rem}
-.header nav{gap:5px}
-.header nav button{padding:8px 10px;font-size:.75rem}
-.wrap{padding-top:24px}
-.panel{padding:16px}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.hero{grid-template-columns:1fr;padding:20px}
-.hero-art{display:none}
-.card-body{padding:11px}
-.card h3{font-size:1rem}
-.card .subtitle{font-size:.78rem}
-.profile-grid{grid-template-columns:1fr}
-.profile-grid>.stack:first-child{max-width:380px;margin:auto;width:100%}
-.gallery{grid-template-columns:repeat(2,1fr)}
-.collections-grid{grid-template-columns:1fr}
-.filter-panel{padding:13px}
+.shell{width:min(100% - 32px,1160px);margin:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:1.12rem Georgia,serif;letter-spacing:.19em;color:var(--text)}
+.sigil{font-size:1.8rem;line-height:1;color:var(--gold)}
+.tiny-link{max-width:42%;text-align:right;font-size:.69rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.lobby{text-align:center;max-width:1070px;margin:0 auto;padding:32px 0 28px}
+.lobby h1{font-size:clamp(2.6rem,8.5vw,6.1rem);letter-spacing:.13em;line-height:1.08;margin:15px 0 18px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 16px;max-width:360px;color:var(--gold)}
+.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+.lobby .subtitle{font-size:.72rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:25px}
+.hero{position:relative;display:block;width:100%;padding:0;border:1px solid #73664c;background:#101010;overflow:hidden;aspect-ratio:4/5;isolation:isolate}
+.hero img,.hero svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.hero img{object-position:center}
+.hero:hover img{transform:scale(1.025)}
+.hero:after{content:"";position:absolute;inset:7px;border:1px solid #c7b89942;pointer-events:none;z-index:2}
+.hero-caption{position:absolute;z-index:3;bottom:0;left:0;right:0;padding:65px 16px 24px;background:linear-gradient(transparent,#000d);text-align:center}
+.hero-caption span{display:inline-block;border:1px solid #c7b8999c;color:var(--gold);background:#0d0d0dc4;padding:13px 24px;letter-spacing:.19em;font-size:.73rem}
+.lobby-note{font-size:.67rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin:18px 0 25px}
+.btn,.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 15px;min-height:40px;text-transform:uppercase;letter-spacing:.09em;font-size:.73rem}
+.btn.primary,.chip.active{background:var(--gold);color:#171410;border-color:var(--gold)}
+.btn:hover,.chip:hover{border-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stack{display:grid;gap:15px}
+.page{padding:28px 0 42px}
+.page h1{font-size:clamp(2.15rem,6vw,3.8rem);line-height:1.12;margin:6px 0 9px}
+.page-head{padding-bottom:17px}
+.nav{display:flex;gap:7px;overflow-x:auto;padding:0 0 18px;scrollbar-width:thin}
+.nav .btn{flex:0 0 auto}
+.registry{border:1px solid var(--line);padding:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;background:#151412}
+.registry h2{font-size:1.1rem;color:var(--gold);margin-bottom:5px}
+.registry p{font-size:.68rem;letter-spacing:.1em;color:var(--muted);line-height:1.5;text-transform:uppercase}
+.registry-count{white-space:nowrap;text-align:right;font-size:.62rem;letter-spacing:.15em;color:var(--gold)}
+.registry-count strong{font:1.7rem Georgia,serif;color:var(--text);display:inline-block;margin-right:4px}
+.filters{display:grid;gap:10px;margin-bottom:18px}
+.scroll-chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 3px;scrollbar-width:thin}
+.scroll-chips .chip{white-space:nowrap;flex-shrink:0}
+.chip{min-height:35px;padding:8px 12px;font-size:.68rem}
+.searchbar{position:relative}
+.searchbar input{padding-left:37px}
+.searchbar:before{content:"⌕";position:absolute;top:5px;left:12px;font-size:1.65rem;color:var(--gold)}
+input,select{min-width:0;width:100%;padding:12px;border:1px solid var(--line);background:#101010;border-radius:0;font-size:16px}
+.filterline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filterline select{font-size:.85rem}
+.filterline label{display:grid;gap:5px;font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.09em}
+.tag-filter{border:1px solid var(--line);padding:10px 12px}
+.tag-filter summary{cursor:pointer;color:var(--gold);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.tag-filter .row{margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--surface);text-align:left;padding:0;overflow:hidden;min-width:0;border-radius:9px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cover{position:relative;width:100%;aspect-ratio:2/3;background:radial-gradient(ellipse,#383025,#161411 65%);display:grid;place-items:center;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cover .sigil{font-size:3rem}
+.cover-label{position:absolute;top:7px;left:7px;max-width:calc(100% - 14px);background:#0a0a0ad9;padding:4px 6px;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);border:1px solid #625944}
+.card-body{padding:11px;display:grid;gap:6px;width:100%;flex:1}
+.record{color:var(--muted);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase}
+.card h3{font-size:1.05rem;color:var(--gold);text-transform:uppercase;overflow-wrap:anywhere}
+.card p{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.66rem;padding:3px 7px;border:1px solid #49443b;color:var(--gold);border-radius:20px;overflow-wrap:anywhere}
+.open-label{margin-top:auto;padding-top:6px;color:var(--gold);font-size:.59rem;text-transform:uppercase;letter-spacing:.1em}
+.empty{padding:46px 16px;text-align:center;color:var(--muted);border:1px solid var(--line);grid-column:1/-1;line-height:1.6}
+.empty .sigil{display:block;margin-bottom:13px}
+.collection{width:100%;display:grid;gap:11px;border:1px solid var(--line);padding:0 0 16px;background:var(--surface);text-align:left;overflow:hidden}
+.collection h2,.collection p{margin:0 15px}
+.collection .cover{aspect-ratio:16/9}
+.collection .cover img{object-fit:cover;object-position:center 25%}
+.collections{display:grid;gap:14px}
+.summon{text-align:center;display:grid;justify-items:center;gap:20px;border:1px solid var(--line);padding:30px 16px;background:radial-gradient(ellipse at top,#242019,#101010)}
+.summon>.sigil{font-size:5rem}
+.summon select{font-size:.9rem}
+.summon .card{max-width:260px}
+.profile-grid{display:grid;gap:20px}
+.profile-cover{max-width:390px;margin:auto;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.block{border:1px solid var(--line);background:var(--surface);padding:16px;display:grid;gap:13px}
+.block h2{font-size:1.4rem;color:var(--gold)}
+.downloads .btn{width:100%;min-height:48px;font-size:.85rem}
+.downloads .primary{background:var(--accent,var(--gold));border-color:var(--accent,var(--gold));color:#141212}
+.external{display:flex;flex-wrap:wrap;gap:10px 16px}
+.external a{font-size:.72rem;color:var(--muted);border-bottom:1px solid #403b34}
+.external a:hover{color:var(--gold)}
+.small{font-size:.76rem;color:var(--muted)}
+.detail{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gallery button{padding:0;border:1px solid var(--line);background:#141414;aspect-ratio:3/4;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:contain}
+.foot{border-top:1px solid var(--line);padding:19px 0 28px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}
+.foot a{color:var(--muted)}
+dialog{max-width:95vw;max-height:92vh;background:#111;border:1px solid var(--line);padding:10px}
+dialog::backdrop{background:#000e}
+dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-fit:contain}
+
+@media(min-width:650px){
+.shell{width:min(100% - 64px,1160px)}
+.hero{aspect-ratio:16/9;max-height:65vh}
+.lobby{padding-top:50px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.collections{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile-grid{grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);align-items:start;gap:28px}
+.profile-cover{max-width:none}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.registry{padding:18px}
+.card-body{padding:15px}
+.card h3{font-size:1.25rem}
+.page{padding-top:40px}
 }
+@media(min-width:1000px){
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.collections{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lobby h1{font-size:6rem}
+.filterline{grid-template-columns:1fr 1fr;max-width:440px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
 
-<header class="header">
-<a class="brand" href="#home"><span class="mark">𒌐</span>TISAY AI</a>
-<nav aria-label="Main navigation">
-<button class="quiet" data-nav="home">Home</button>
-<button class="quiet" data-nav="archive">Archive</button>
-<button class="quiet" data-nav="collections">Collections</button>
-<button class="quiet" data-nav="summon">Summon</button>
-</nav>
+<body>
+<div class="shell">
+
+<header class="masthead">
+<a href="#home" class="brand"><span class="sigil">𒌐</span>TISAY AI</a>
+<a class="tiny-link" href="#archive">Character Archive</a>
 </header>
 
-<main class="wrap">
+<main>
 
-<section id="loading" class="notice">Loading character archive…</section>
+<section class="lobby view" id="home">
+<p class="eyebrow">Original characters · Worlds &amp; stories</p>
+<h1>TISAY AI</h1>
+<div class="ornament"><span>𒌐</span></div>
+<p class="subtitle">Welcome to the collection</p>
 
-<section id="setup" class="panel stack hidden">
-<div class="eyebrow">Archive setup</div>
-<h2>Enter the archive</h2>
-<p class="muted">No tisayai-archive.json file was found. Import an archive exported from Character Studio to preview your collection.</p>
-<label>Preview exported archive<input id="localArchive" type="file" accept=".json,application/json"></label>
-<div id="setupMessage" class="status" role="status"></div>
+<button class="hero" id="enterHero" aria-label="Enter the TisayAI archive">
+
+<svg id="heroFallback" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="glow"><stop stop-color="#57452f"/><stop offset=".55" stop-color="#211c16"/><stop offset="1" stop-color="#090909"/></radialGradient>
+<linearGradient id="metal"><stop stop-color="#5e5039"/><stop offset=".5" stop-color="#d5c39c"/><stop offset="1" stop-color="#54432c"/></linearGradient>
+</defs>
+<rect width="1100" height="800" fill="url(#glow)"/>
+<g fill="none" stroke="url(#metal)" opacity=".75">
+<path d="M95 800V365Q95 80 550 22Q1005 80 1005 365V800" stroke-width="2"/>
+<path d="M135 800V370Q135 127 550 69Q965 127 965 370V800" stroke-width="1"/>
+<path d="M190 800V388Q190 190 550 124Q910 190 910 388V800" stroke-width="3"/>
+<path d="M245 800V411Q245 244 550 177Q855 244 855 411V800" stroke-width="1"/>
+<path d="M308 800V426Q308 300 550 238Q792 300 792 426V800" stroke-width="2"/>
+<path d="M36 0V800M67 0V800M1033 0V800M1064 0V800" opacity=".8"/>
+<path d="M0 720H1100M0 735H1100M0 750H1100"/>
+<circle cx="550" cy="450" r="154"/>
+<circle cx="550" cy="450" r="143" stroke-dasharray="3 9"/>
+<circle cx="550" cy="450" r="120"/>
+</g>
+<text x="550" y="506" fill="#c7b899" font-size="150" text-anchor="middle">𒌐</text>
+</svg>
+
+<img id="heroImage" alt="TisayAI entrance artwork" hidden>
+<div class="hero-caption"><span>ENTER THE ARCHIVE</span></div>
+</button>
+
+<p class="lobby-note">A collection of characters beyond worlds.</p>
 </section>
 
-<section id="home" class="view hidden">
-<div class="hero">
-<div class="hero-copy">
-<div class="eyebrow">The TisayAI collection</div>
-<h1>Every character.<br>One universe of stories.</h1>
-<p class="muted">Discover the archive, explore worlds, and summon the character fate has chosen for you.</p>
-<div class="row">
-<button class="primary" data-nav="archive">Explore archive</button>
-<button class="secondary" data-nav="summon">Summon a character</button>
-</div>
-<div class="hero-stats">
-<div><strong id="homeCount">0</strong><span>Characters</span></div>
-<div><strong id="worldCount">0</strong><span>Collections</span></div>
-</div>
-</div>
-<div class="hero-art" id="heroArt"><span class="hero-mark">𒌐</span><span class="eyebrow">TISAYAI / CHARACTER COLLECTION</span></div>
+<section class="page view hidden" id="archive">
+
+<div class="page-head">
+<p class="eyebrow">TISAYAI / CHARACTER RECORDS</p>
+<h1>Character Archive</h1>
+<p class="eyebrow">Every character has a story.</p>
 </div>
 
-<div class="section-title" style="margin-top:45px">
-<div><div class="eyebrow">Curated collection</div><h2>Featured characters</h2></div>
-<button class="quiet" data-nav="archive">View archive</button>
-</div>
-<div id="featuredGrid" class="cards"></div>
+<nav class="nav">
+<button class="btn" data-nav="home">Lobby</button>
+<button class="btn primary" data-nav="archive">Archive</button>
+<button class="btn" data-nav="collections">Universes</button>
+<button class="btn" data-nav="summon">Summon</button>
+</nav>
 
-<div class="section-title" style="margin-top:42px">
-<div><div class="eyebrow">New entries</div><h2>Latest releases</h2></div>
-</div>
-<div id="latestGrid" class="cards"></div>
-</section>
-
-<section id="archive" class="view hidden">
-<div class="section-title">
-<div><div class="eyebrow">Character repository / 01</div><h1>The Archive</h1><p class="muted" style="margin-top:10px">Browse the complete TisayAI character collection.</p></div>
-<span id="resultCount" class="pill"></span>
+<div class="registry">
+<div><h2>𒌐 THE COLLECTION</h2><p>Original characters, worlds &amp; stories.</p></div>
+<div class="registry-count"><strong id="recordCount">0</strong> RECORDS</div>
 </div>
 
-<div class="panel stack filter-panel">
-<div class="search"><input id="search" placeholder="Search characters, worlds, tags…" aria-label="Search characters"></div>
-<div class="row" id="universeFilters"></div>
-<hr class="divider">
-<div class="row">
-<label style="flex:1;min-width:130px">Category<select id="categoryFilter"><option value="">All categories</option></select></label>
-<label style="flex:1;min-width:130px">Rating<select id="ratingFilter"><option value="">All ratings</option><option>SFW</option><option>NSFW</option></select></label>
-<label style="flex:1;min-width:130px">Sort by<select id="sort"><option value="latest">Latest releases</option><option value="az">Name A–Z</option><option value="featured">Featured first</option></select></label>
+<div class="filters">
+
+<div class="scroll-chips" id="universeFilters"></div>
+
+<div class="searchbar">
+<input id="search" type="search" placeholder="Search characters…" aria-label="Search characters">
 </div>
-<div class="row"><span class="eyebrow">Tags</span><button id="clearFilters" class="quiet">Clear filters</button></div>
+
+<details class="tag-filter">
+<summary>More filters · category, rating &amp; tags</summary>
+<div class="stack" style="margin-top:12px">
+
+<div class="filterline">
+<label>Category<select id="category"><option value="">All categories</option></select></label>
+<label>Sort<select id="sort"><option value="latest">Latest releases</option><option value="az">Name A–Z</option><option value="featured">Featured first</option></select></label>
+</div>
+
+<div class="scroll-chips" id="ratings">
+<button class="chip active" data-rating="">All ratings</button>
+<button class="chip" data-rating="SFW">SFW</button>
+<button class="chip" data-rating="NSFW">NSFW</button>
+</div>
+
+<div>
+<div class="eyebrow">Tags</div>
 <div class="row" id="tagFilters"></div>
 </div>
-
-<div id="archiveGrid" class="cards" style="margin-top:24px"></div>
-</section>
-
-<section id="collections" class="view hidden">
-<div class="eyebrow">Worlds & stories / 02</div>
-<h1>Collections</h1>
-<p class="muted" style="margin:12px 0 28px">Discover the worlds behind the characters.</p>
-<div id="collectionsGrid" class="collections-grid"></div>
-</section>
-
-<section id="summon" class="view hidden">
-<div class="summon panel">
-<div class="eyebrow">Fate decides / 03</div>
-<div class="summon-mark">𒌐</div>
-<h1>Summon</h1>
-<p class="muted">Let fate choose your next character.</p>
-<div class="row" style="justify-content:center">
-<label>Collection<select id="summonUniverse"><option value="">All collections</option></select></label>
-<label>Content rating<select id="summonRating"><option value="">All ratings</option><option>SFW</option><option>NSFW</option></select></label>
 </div>
-<button id="summonButton" class="primary">Summon character</button>
+</details>
+
+<div class="row" style="justify-content:space-between">
+<span id="results" class="small"></span>
+<button id="clear" class="btn">Reset filters</button>
+</div>
+</div>
+
+<div id="cards" class="cards"></div>
+</section>
+
+<section class="page view hidden" id="collections">
+
+<div class="page-head"><p class="eyebrow">TISAYAI / WORLDS</p><h1>Universes</h1></div>
+
+<nav class="nav">
+<button class="btn" data-nav="home">Lobby</button>
+<button class="btn" data-nav="archive">Archive</button>
+<button class="btn primary" data-nav="collections">Universes</button>
+<button class="btn" data-nav="summon">Summon</button>
+</nav>
+
+<div id="worlds" class="collections"></div>
+</section>
+
+<section class="page view hidden" id="summon">
+
+<nav class="nav">
+<button class="btn" data-nav="home">Lobby</button>
+<button class="btn" data-nav="archive">Archive</button>
+<button class="btn" data-nav="collections">Universes</button>
+<button class="btn primary" data-nav="summon">Summon</button>
+</nav>
+
+<div class="summon">
+<p class="eyebrow">Fate decides</p>
+<span class="sigil">𒌐</span>
+<h1>SUMMON</h1>
+<p class="muted">Let fate choose your next character.</p>
+<div class="row">
+<select id="summonWorld" aria-label="Universe"><option value="">All universes</option></select>
+<select id="summonRating" aria-label="Content rating"><option value="">All ratings</option><option>SFW</option><option>NSFW</option></select>
+</div>
+<button class="btn primary" id="summonBtn">Summon character</button>
 <div id="summonResult"></div>
 </div>
 </section>
 
-<section id="profile" class="view hidden">
-<div class="row" style="margin-bottom:22px">
-<button class="quiet" data-nav="archive">Back to archive</button>
-<span class="hint" id="crumb"></span>
-</div>
+<section class="page view hidden" id="profile">
+<nav class="nav">
+<button class="btn" data-nav="archive">Back to archive</button>
+<button class="btn" data-nav="home">Lobby</button>
+<button class="btn" data-nav="summon">Summon</button>
+</nav>
 <div id="profileContent"></div>
 </section>
 
-<footer class="foot" style="margin-top:45px">
-<span>𒌐 TISAYAI · Original character archive</span>
-<a href="https://ko-fi.com/tisay" target="_blank" rel="noopener noreferrer">Support TisayAI</a>
-</footer>
 </main>
 
-<dialog id="artDialog"><button id="closeArt" class="quiet">Close</button><img id="fullArt" alt="Character artwork"></dialog>
+<footer class="foot">
+<span>𒌐 TISAYAI · Character archive</span>
+<a href="https://ko-fi.com/tisay" target="_blank" rel="noopener noreferrer">Support the creator</a>
+</footer>
+
+</div>
+
+<dialog id="artDialog">
+<button class="btn" id="closeArt">Close</button>
+<img id="fullArt" alt="Character artwork">
+</dialog>
 
 <script>
+
+/* HERO ARTWORK SETTINGS */
+
+const HERO_IMAGE_URL = "";
+const MOBILE_HERO_IMAGE_URL = "";
+
+/* CHARACTER DATABASE */
+
+const DATABASE="tisayai-archive.json";
+
 const $=id=>document.getElementById(id);
-const list=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean):[];
-const str=v=>typeof v==='string'?v:'';
-const slug=v=>str(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-function safeURL(s,relative=false){
-try{
-const u=new URL(s,location.href);
-if(s&&['https:','http:'].includes(u.protocol)&&(relative||/^https?:\/\//i.test(s)))return u.href;
-if(relative&&s&&u.protocol==='file:'&&!/^[a-z]+:/i.test(s))return u.href;
-}catch{}
-return '';
-}
-function el(tag,cls,txt){
+function el(tag,cls,text){
 const n=document.createElement(tag);
 if(cls)n.className=cls;
-if(txt!==undefined)n.textContent=txt;
+if(text!==undefined)n.textContent=text;
 return n;
 }
-function imageCover(r){
-const c=el('div','cover');
-c.append(el('div','placeholder','𒌐'));
-const url=safeURL(r.cover);
-if(url){
-const img=el('img');
-img.src=url;
-img.alt=r.name+' TCG cover';
-img.loading='lazy';
-img.onerror=()=>img.remove();
-c.append(img);
+function str(s){return typeof s==="string"?s:""}
+function list(s){return Array.isArray(s)?s.filter(v=>typeof v==="string"&&v.trim()):[]}
+function url(s,relative=false){
+try{
+const u=new URL(s,location.href);
+if(s&&["https:","http:"].includes(u.protocol)&&(relative||/^https?:\/\//i.test(s)))return u.href;
+}catch{}
+return "";
 }
-if(r.universe)c.append(el('span','cover-label',r.universe));
-return c;
+
+function button(text,fn,cls="btn"){
+const b=el("button",cls,text);
+b.type="button";
+b.onclick=fn;
+return b;
 }
-function tagLine(tags){
-const d=el('div','tags');
-list(tags).forEach(t=>d.append(el('span','tag',t)));
+function chip(text,fn,selected=false){
+return button(text,fn,"chip"+(selected?" active":""));
+}
+function tags(a){
+const d=el("div","tags");
+a.forEach(x=>d.append(el("span","tag",x)));
 return d;
 }
-function download(data,name,type='application/json'){
-const a=el('a');
-const u=URL.createObjectURL(data instanceof Blob?data:new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type}));
+function empty(text){
+const d=el("div","empty");
+d.append(el("span","sigil","𒌐"),el("p","",text));
+return d;
+}
+function cover(r){
+const d=el("div","cover");
+d.append(el("span","sigil","𒌐"));
+if(url(r.cover)){
+const im=el("img");
+im.src=url(r.cover);
+im.alt=r.name+" TCG cover";
+im.loading="lazy";
+im.onerror=()=>im.remove();
+d.append(im);
+}
+if(r.universe)d.append(el("span","cover-label",r.universe));
+return d;
+}
+function go(path){
+if(location.hash==="#"+path)route();
+else location.hash=path;
+}
+
+function setHero(){
+const mobile=matchMedia("(max-width:649px)").matches;
+const src=url(mobile&&MOBILE_HERO_IMAGE_URL?MOBILE_HERO_IMAGE_URL:HERO_IMAGE_URL);
+const im=$("heroImage");
+if(src){
+im.onload=()=>{
+im.hidden=false;
+$("heroFallback").hidden=true;
+};
+im.onerror=()=>{
+im.hidden=true;
+$("heroFallback").hidden=false;
+};
+im.src=src;
+}else{
+im.hidden=true;
+$("heroFallback").hidden=false;
+}
+}
+
+setHero();
+matchMedia("(max-width:649px)").addEventListener("change",setHero);
+$("enterHero").onclick=()=>go("archive");
+
+let records=[],counter="",universe="",rating="",selectedTags=new Set(),loaded=false,failed=false;
+
+function normalize(r){
+return {
+...r,
+id:str(r.id),
+name:str(r.name),
+subtitle:str(r.subtitle),
+alias:str(r.alias),
+universe:str(r.universe),
+category:str(r.category)||"Original",
+rating:str(r.rating)||"SFW",
+tags:list(r.tags),
+gallery:list(r.gallery),
+links:Array.isArray(r.links)?r.links.slice(0,4).filter(x=>x&&x.label&&url(x.url)):[],
+details:Array.isArray(r.details)?r.details.filter(x=>x&&x.label&&x.value):[],
+accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:"#c7b899"
+};
+}
+function option(node,value,label=value){
+const o=el("option","",label);
+o.value=value;
+node.append(o);
+}
+function worlds(){
+return [...new Set(records.map(r=>r.universe).filter(Boolean))].sort();
+}
+
+async function load(){
+try{
+const res=await fetch(DATABASE,{cache:"no-cache"});
+if(!res.ok)throw Error();
+const data=await res.json();
+if(!Array.isArray(data.characters))throw Error();
+records=data.characters.filter(r=>r&&r.status==="published"&&r.id&&r.name).map(normalize);
+counter=url(data.counterEndpoint);
+}catch{
+failed=true;
+console.warn("TisayAI archive is temporarily unavailable.");
+}finally{
+loaded=true;
+setup();
+route();
+}
+}
+
+function setup(){
+$("recordCount").textContent=records.length;
+[...new Set(records.map(r=>r.category))].sort().forEach(x=>option($("category"),x));
+worlds().forEach(x=>option($("summonWorld"),x));
+renderWorlds();
+filters();
+}
+
+function card(r){
+const b=el("button","card");
+b.type="button";
+b.setAttribute("aria-label","Open "+r.name);
+b.append(cover(r));
+const d=el("div","card-body");
+d.append(
+el("span","record","RECORD NO. "+String(records.indexOf(r)+1).padStart(3,"0")),
+el("h3","",r.name),
+el("p","",r.subtitle||r.alias||r.category),
+tags(r.tags.slice(0,4)),
+el("span","open-label","OPEN CHARACTER FILE")
+);
+b.append(d);
+b.onclick=()=>go("character/"+r.id);
+return b;
+}
+
+function filters(){
+const u=$("universeFilters");
+u.replaceChildren();
+["",...worlds()].forEach(w=>{
+u.append(chip(w||"All universes",()=>{
+universe=w;
+filters();
+},universe===w));
+});
+const t=$("tagFilters");
+t.replaceChildren();
+[...new Set(records.flatMap(r=>r.tags))].sort().forEach(x=>{
+t.append(chip(x,()=>{
+selectedTags.has(x)?selectedTags.delete(x):selectedTags.add(x);
+filters();
+},selectedTags.has(x)));
+});
+if(!t.children.length)t.append(el("span","small","No tags yet."));
+document.querySelectorAll("[data-rating]").forEach(b=>b.classList.toggle("active",b.dataset.rating===rating));
+renderCards();
+}
+
+function renderCards(){
+const q=$("search").value.toLowerCase().trim();
+const c=$("category").value;
+const s=$("sort").value;
+let found=records.filter(r=>
+(!universe||r.universe===universe)&&
+(!rating||r.rating===rating)&&
+(!c||r.category===c)&&
+[...selectedTags].every(t=>r.tags.includes(t))&&
+[r.name,r.alias,r.subtitle,r.universe,...r.tags].join(" ").toLowerCase().includes(q)
+);
+found.sort((a,b)=>
+s==="az"?a.name.localeCompare(b.name):
+s==="featured"?Number(b.featured)-Number(a.featured)||str(b.createdAt).localeCompare(str(a.createdAt)):
+str(b.createdAt).localeCompare(str(a.createdAt))
+);
+$("results").textContent=found.length+" of "+records.length+" records";
+$("cards").replaceChildren(...(
+found.length?found.map(card):[
+empty(!loaded?"Discovering character records…":failed?"The archive is temporarily unavailable. Please return shortly.":records.length?"No characters match your filters.":"New character records are coming soon.")
+]
+));
+}
+
+$("search").oninput=renderCards;
+$("category").onchange=renderCards;
+$("sort").onchange=renderCards;
+
+$("ratings").onclick=e=>{
+const b=e.target.closest("[data-rating]");
+if(b){
+rating=b.dataset.rating;
+filters();
+}
+};
+
+$("clear").onclick=()=>{
+universe=rating="";
+selectedTags.clear();
+$("search").value=$("category").value="";
+$("sort").value="latest";
+filters();
+};
+
+function renderWorlds(){
+const d=$("worlds");
+d.replaceChildren();
+worlds().forEach(w=>{
+const group=records.filter(r=>r.universe===w);
+const b=el("button","collection");
+const lead=group.find(r=>r.featured&&url(r.cover))||group[0];
+b.append(cover(lead),el("h2","",w),el("p","small",group.length+" characters"));
+b.onclick=()=>{
+universe=w;
+rating="";
+selectedTags.clear();
+$("search").value=$("category").value="";
+go("archive");
+};
+d.append(b);
+});
+if(!d.children.length)d.append(empty("New universes are coming soon."));
+}
+
+$("summonBtn").onclick=()=>{
+const w=$("summonWorld").value;
+const s=$("summonRating").value;
+const a=records.filter(r=>(!w||r.universe===w)&&(!s||r.rating===s));
+$("summonResult").replaceChildren(
+a.length?card(a[Math.floor(Math.random()*a.length)]):empty("No characters are available to summon yet.")
+);
+};
+
+function route(){
+let path=location.hash.slice(1)||"home",view=path;
+if(path.startsWith("character/")){
+if(!loaded)return;
+const r=records.find(x=>x.id===path.slice(10));
+if(!r){go("archive");return}
+view="profile";
+profile(r);
+}else if(!["home","archive","collections","summon"].includes(path)){
+view="home";
+}
+document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==view));
+if(view==="archive")filters();
+window.scrollTo(0,0);
+}
+
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-nav]");
+if(b)go(b.dataset.nav);
+});
+window.addEventListener("hashchange",route);
+
+function openArt(src,name){
+$("fullArt").src=url(src);
+$("fullArt").alt=name;
+$("artDialog").showModal();
+}
+$("closeArt").onclick=()=>$("artDialog").close();
+
+function download(blob,name){
+const u=URL.createObjectURL(blob);
+const a=el("a");
 a.href=u;
 a.download=name;
 document.body.append(a);
 a.click();
 a.remove();
-setTimeout(()=>URL.revokeObjectURL(u),1500);
+setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
-function normalize(r={}){
-return {
-id:slug(r.id||r.name),
-name:str(r.name),
-subtitle:str(r.subtitle),
-alias:str(r.alias),
-universe:str(r.universe),
-category:str(r.category)||'Original',
-rating:['SFW','NSFW'].includes(r.rating)?r.rating:'SFW',
-status:['draft','published'].includes(r.status)?r.status:'draft',
-featured:!!r.featured,
-cover:str(r.cover),
-gallery:list(r.gallery),
-tags:list(r.tags),
-description:str(r.description),
-lore:str(r.lore),
-details:Array.isArray(r.details)?r.details.filter(x=>x&&typeof x==='object').map(x=>({label:str(x.label),value:str(x.value)})).filter(x=>x.label&&x.value):[],
-links:Array.from({length:4},(_,i)=>({label:str(r.links?.[i]?.label),url:str(r.links?.[i]?.url)})),
-card:r.card&&typeof r.card==='object'&&!Array.isArray(r.card)?r.card:null,
-png:str(r.png),
-createdAt:str(r.createdAt)||new Date().toISOString(),
-accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:'#c7b899'
-};
-}
-function archive(input){
-if(!input||!Array.isArray(input.characters))throw Error('Expected an archive with a characters array.');
-const records=input.characters.map(normalize);
-if(records.some(r=>!r.id||!r.name)||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Every record needs a unique ID and name.');
-return {schema:'tisayai.archive.v1',counterEndpoint:str(input.counterEndpoint),characters:records};
-}
-const localRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-const localWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
 
-let data={characters:[],counterEndpoint:''};
-let records=[],universe='',selectedTags=new Set(),ready=false,generation=0;
-
-function cardView(r){
-const c=el('button','card');
-c.type='button';
-c.setAttribute('aria-label','Open '+r.name);
-c.append(imageCover(r));
-const b=el('div','card-body');
-b.append(el('div','eyebrow',r.category),el('h3','',r.name),el('p','subtitle',r.subtitle||r.alias||r.universe),tagLine(r.tags.slice(0,4)));
-c.append(b);
-c.onclick=()=>navigate('character/'+r.id);
-return c;
-}
-function populate(grid,arr,empty='No matching characters.'){
-grid.replaceChildren();
-if(!arr.length){grid.append(el('div','empty',empty));return}
-arr.forEach(r=>grid.append(cardView(r)));
-}
-function navButton(label,onclick,cls='chip'){
-const b=el('button',cls,label);
-b.type='button';
-b.onclick=onclick;
-return b;
-}
-const ordered=arr=>[...arr].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
-function getWorlds(){
-return [...new Set(records.map(r=>r.universe).filter(Boolean))].sort();
-}
-function option(select,value,label=value){
-const o=el('option','',label);
-o.value=value;
-select.append(o);
-}
-function setupArchive(a){
-data=archive(a);
-records=data.characters.filter(r=>r.status==='published');
-ready=true;
-$('loading').hidden=true;
-$('setup').classList.add('hidden');
-$('homeCount').textContent=records.length;
-$('worldCount').textContent=getWorlds().length;
-const worlds=getWorlds();
-$('categoryFilter').replaceChildren();
-option($('categoryFilter'),'','All categories');
-[...new Set(records.map(r=>r.category))].sort().forEach(c=>option($('categoryFilter'),c));
-$('summonUniverse').replaceChildren();
-option($('summonUniverse'),'','All collections');
-worlds.forEach(w=>option($('summonUniverse'),w));
-const featured=ordered(records.filter(r=>r.featured));
-populate($('featuredGrid'),featured.length?featured.slice(0,4):ordered(records).slice(0,4),'Your collection is ready for its first character.');
-populate($('latestGrid'),ordered(records).slice(0,8),'No releases yet.');
-const lead=featured[0]||ordered(records)[0];
-if(lead&&safeURL(lead.cover)){
-const art=$('heroArt');
-art.replaceChildren(imageCover(lead));
-art.onclick=()=>navigate('character/'+lead.id);
-art.setAttribute('role','button');
-art.tabIndex=0;
-art.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')art.click()};
-}
-renderCollections();
-renderFilters();
-route();
-}
-async function init(){
-try{
-const r=await fetch('tisayai-archive.json',{cache:'no-cache'});
-if(!r.ok)throw Error('Archive missing');
-setupArchive(await r.json());
-}catch{
-$('loading').hidden=true;
-$('setup').classList.remove('hidden');
-}
-}
-$('localArchive').onchange=async e=>{
-try{
-const f=e.target.files[0];
-if(f)setupArchive(JSON.parse(await f.text()));
-}catch(err){$('setupMessage').textContent=err.message}
-finally{e.target.value=''}
-};
-function navigate(path){
-if(location.hash==='#'+path)route();
-else location.hash=path;
-}
-document.addEventListener('click',e=>{
-const b=e.target.closest('[data-nav]');
-if(b)navigate(b.dataset.nav);
-});
-window.addEventListener('hashchange',route);
-function route(){
-if(!ready)return;
-let path=location.hash.slice(1)||'home';
-let view=path;
-if(path.startsWith('character/')){
-view='profile';
-const r=records.find(x=>x.id===path.slice(10));
-if(!r){navigate('archive');return}
-renderProfile(r);
-}else if(!['home','archive','collections','summon'].includes(path))view='home';
-document.querySelectorAll('.view').forEach(n=>n.classList.toggle('hidden',n.id!==view));
-document.querySelectorAll('nav [data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===view||(view==='profile'&&n.dataset.nav==='archive')));
-if(view==='archive')renderFilters();
-window.scrollTo({top:0,behavior:'instant'});
-}
-function renderFilters(){
-const uk=$('universeFilters');
-uk.replaceChildren();
-['',...getWorlds()].forEach(w=>{
-uk.append(navButton(w||'All collections',()=>{universe=w;renderFilters()},'chip '+(universe===w?'active':'')));
-});
-const tk=$('tagFilters');
-tk.replaceChildren();
-const tags=[...new Set(records.flatMap(r=>r.tags))].sort();
-tags.forEach(t=>{
-tk.append(navButton(t,()=>{
-selectedTags.has(t)?selectedTags.delete(t):selectedTags.add(t);
-renderFilters();
-},'chip '+(selectedTags.has(t)?'active':'')));
-});
-if(!tags.length)tk.append(el('span','hint','Tags appear as characters are added.'));
-renderGrid();
-}
-function renderGrid(){
-const q=$('search').value.trim().toLowerCase();
-const c=$('categoryFilter').value;
-const rate=$('ratingFilter').value;
-const sort=$('sort').value;
-let filtered=records.filter(r=>
-(!universe||r.universe===universe)&&
-(!c||r.category===c)&&
-(!rate||r.rating===rate)&&
-[...selectedTags].every(t=>r.tags.includes(t))&&
-(!q||[r.name,r.alias,r.subtitle,r.universe,r.description,...r.tags].join(' ').toLowerCase().includes(q))
-);
-filtered=sort==='az'?filtered.sort((a,b)=>a.name.localeCompare(b.name)):sort==='featured'?ordered(filtered).sort((a,b)=>Number(b.featured)-Number(a.featured)):ordered(filtered);
-$('resultCount').textContent=filtered.length+' / '+records.length+' records';
-populate($('archiveGrid'),filtered);
-}
-['search','categoryFilter','ratingFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderGrid));
-$('clearFilters').onclick=()=>{
-universe='';
-selectedTags.clear();
-['search','categoryFilter','ratingFilter'].forEach(id=>$(id).value='');
-$('sort').value='latest';
-renderFilters();
-};
-function renderCollections(){
-const grid=$('collectionsGrid');
-grid.replaceChildren();
-getWorlds().forEach(w=>{
-const group=records.filter(r=>r.universe===w);
-const b=el('button','collection panel');
-const art=el('div','collection-art');
-const lead=group.find(r=>r.featured&&safeURL(r.cover))||group.find(r=>safeURL(r.cover));
-if(lead){
-const im=el('img');
-im.src=safeURL(lead.cover);
-im.alt=w+' collection';
-art.append(im);
-}else art.append(el('div','placeholder','𒌐'));
-b.append(art,el('div','eyebrow','Collection'),el('h2','',w),el('p','hint',group.length+' character'+(group.length===1?'':'s')));
-b.onclick=()=>{
-universe=w;
-selectedTags.clear();
-$('search').value='';
-$('categoryFilter').value='';
-$('ratingFilter').value='';
-navigate('archive');
-};
-grid.append(b);
-});
-if(!grid.children.length)grid.append(el('div','empty','Collections will appear when published characters have universe names.'));
-}
-$('summonButton').onclick=()=>{
-const u=$('summonUniverse').value;
-const v=$('summonRating').value;
-const pool=records.filter(r=>(!u||r.universe===u)&&(!v||r.rating===v));
-const out=$('summonResult');
-out.replaceChildren();
-if(!pool.length){out.append(el('p','muted','No eligible characters yet.'));return}
-const r=pool[Math.floor(Math.random()*pool.length)];
-out.append(cardView(r));
-out.scrollIntoView({block:'nearest',behavior:'smooth'});
-};
-
-const localCounts=()=>localRead('tisayai.download-test.v1',{});
-function getLocal(id){
-const x=localCounts()[id]||{};
-return {json:Number(x.json)||0,png:Number(x.png)||0};
-}
-function localIncrement(id,kind){
-const all=localCounts();
-const cur=getLocal(id);
-cur[kind]++;
-all[id]=cur;
-localWrite('tisayai.download-test.v1',all);
-return cur;
-}
-function endpoint(){
-return safeURL(data.counterEndpoint);
-}
-async function getCounts(id){
-if(!endpoint())return getLocal(id);
-const u=new URL(endpoint());
-u.searchParams.set('id',id);
-const res=await fetch(u);
-if(!res.ok)throw Error('Counter unavailable');
-const x=await res.json();
-if(!Number.isFinite(x.json)||!Number.isFinite(x.png))throw Error('Invalid counter response');
-return x;
-}
-async function track(id,kind){
-if(!endpoint())return localIncrement(id,kind);
-const res=await fetch(endpoint(),{
-method:'POST',
-headers:{'Content-Type':'application/json'},
+async function count(id,kind){
+if(!counter)return null;
+const u=new URL(counter);
+u.searchParams.set("id",id);
+const r=await fetch(kind?counter:u,kind?{
+method:"POST",
+headers:{"Content-Type":"application/json"},
 body:JSON.stringify({id,kind})
-});
-if(!res.ok)throw Error('Counter unavailable');
-const x=await res.json();
-if(!Number.isFinite(x.json)||!Number.isFinite(x.png))throw Error('Invalid counter response');
+}:{});
+if(!r.ok)throw Error();
+const x=await r.json();
+if(!Number.isFinite(x.png)||!Number.isFinite(x.json))throw Error();
 return x;
 }
-function countText(c){
-return c?Number(c.png).toLocaleString()+' PNG · '+Number(c.json).toLocaleString()+' JSON '+(endpoint()?'downloads':'local test downloads'):'Download counts unavailable';
-}
 
-function renderProfile(r){
-const token=++generation;
-const root=$('profileContent');
+function profile(r){
+
+const root=$("profileContent");
 root.replaceChildren();
-$('crumb').textContent=(r.universe||r.category)+' / '+r.name;
-const grid=el('div','profile-grid');
-grid.style.setProperty('--accent',r.accent);
-const left=el('div','stack');
-const cover=imageCover(r);
 
-if(safeURL(r.cover)){
-cover.style.cursor='zoom-in';
-cover.onclick=()=>openArt(r.cover,r.name);
+const g=el("div","profile-grid");
+g.style.setProperty("--accent",r.accent);
+
+const c=el("div","profile-cover");
+c.append(cover(r));
+
+if(url(r.cover)){
+c.style.cursor="zoom-in";
+c.onclick=()=>openArt(r.cover,r.name);
 }
-left.append(cover);
 
-const right=el('div','stack');
-right.append(el('div','eyebrow',r.universe||r.category),el('h1','',r.name),el('p','muted',r.subtitle||r.alias),tagLine([r.rating,...r.tags]));
+const right=el("div","stack");
+right.append(
+el("div","eyebrow",r.universe||r.category),
+el("h1","",r.name),
+el("p","muted",r.subtitle||r.alias||""),
+tags([r.rating,...r.tags])
+);
 
-const panel=el('section','panel stack');
-panel.append(el('div','eyebrow','TISAYAI OFFICIAL DOWNLOADS'),el('h2','','Get the character'));
+const d=el("section","block downloads");
+d.append(
+el("p","eyebrow","Official character downloads"),
+el("h2","","Get the character")
+);
 
-const png=navButton('Download V2 PNG',()=>startDownload('png',png),'primary');
-const json=navButton('Download character JSON',()=>startDownload('json',json),'secondary');
-png.disabled=!safeURL(r.png,true);
-json.disabled=!r.card;
-panel.append(png,json);
+const p=button("Download V2 PNG",()=>get("png",p),"btn primary");
+const j=button("Download JSON",()=>get("json",j));
 
-const counts=el('p','hint',endpoint()?'Loading counts…':countText(getLocal(r.id)));
-const info=el('p','status');
-panel.append(counts,info);
-if(!r.card&&!r.png)info.textContent='Character files will appear when available.';
+p.disabled=!url(r.png,true);
+j.disabled=!r.card;
+d.append(p,j);
 
-const links=r.links.filter(l=>l.label&&safeURL(l.url));
-if(links.length){
-panel.append(el('hr','divider'),el('p','hint','Also available on'));
-const group=el('div','external-links');
-links.forEach(l=>{
-const a=el('a','',l.label+' ↗');
-a.href=safeURL(l.url);
-a.target='_blank';
-a.rel='noopener noreferrer';
-group.append(a);
+const ct=el("p","small");
+const status=el("p","small");
+ct.hidden=true;
+status.hidden=true;
+d.append(ct,status);
+
+if(counter)count(r.id).then(showCount).catch(()=>{});
+
+if(r.links.length){
+d.append(el("p","small","Also available on"));
+const a=el("div","external");
+r.links.forEach(x=>{
+const l=el("a","",x.label+" ↗");
+l.href=url(x.url);
+l.target="_blank";
+l.rel="noopener noreferrer";
+a.append(l);
 });
-panel.append(group);
+d.append(a);
 }
-right.append(panel);
+
+right.append(d);
 
 if(r.description){
-const d=el('section','panel stack');
-d.append(el('h2','','Character introduction'),el('p','prose',r.description));
-right.append(d);
+const b=el("section","block");
+b.append(el("h2","","Character introduction"),el("p","prose",r.description));
+right.append(b);
 }
 if(r.details.length){
-const d=el('section','panel stack');
-d.append(el('h2','','Character details'));
-r.details.forEach(i=>{
-const line=el('div','detail');
-line.append(el('span','muted',i.label),el('span','',i.value));
-d.append(line);
+const b=el("section","block");
+b.append(el("h2","","Character details"));
+r.details.forEach(x=>{
+const v=el("div","detail");
+v.append(el("span","muted",x.label),el("span","",x.value));
+b.append(v);
 });
-right.append(d);
+right.append(b);
 }
-grid.append(left,right);
-root.append(grid);
+
+g.append(c,right);
+root.append(g);
 
 if(r.lore){
-const p=el('section','panel stack');
-p.style.marginTop='24px';
-p.append(el('h2','','Lore & worldbuilding'),el('p','prose',r.lore));
-root.append(p);
+const b=el("section","block");
+b.style.marginTop="20px";
+b.append(el("h2","","Lore & worldbuilding"),el("p","prose",r.lore));
+root.append(b);
 }
+
 if(r.gallery.length){
-const p=el('section','stack');
-p.style.marginTop='32px';
-p.append(el('h2','','Artwork gallery'));
-const gallery=el('div','gallery');
-r.gallery.filter(x=>safeURL(x)).forEach((u,i)=>{
-const b=el('button','gallery-image');
-const img=el('img');
-img.src=safeURL(u);
-img.alt=r.name+' artwork '+(i+1);
-img.loading='lazy';
-b.append(img);
-b.onclick=()=>openArt(u,img.alt);
-gallery.append(b);
+const b=el("section","stack");
+b.style.marginTop="24px";
+b.append(el("h2","","Artwork"));
+const gallery=el("div","gallery");
+r.gallery.filter(x=>url(x)).forEach((x,i)=>{
+const a=el("button");
+const im=el("img");
+im.src=url(x);
+im.alt=r.name+" artwork "+(i+1);
+im.loading="lazy";
+a.append(im);
+a.onclick=()=>openArt(x,im.alt);
+gallery.append(a);
 });
-p.append(gallery);
-root.append(p);
+b.append(gallery);
+root.append(b);
 }
 
-getCounts(r.id).then(c=>{
-if(token===generation)counts.textContent=countText(c);
-}).catch(()=>{
-if(token===generation)counts.textContent=countText(null);
-});
+function showCount(x){
+if(x){
+ct.hidden=false;
+ct.textContent=x.png.toLocaleString()+" PNG downloads · "+x.json.toLocaleString()+" JSON downloads";
+}
+}
 
-async function startDownload(kind,btn){
-btn.disabled=true;
-info.classList.remove('error');
-info.textContent='Preparing download…';
+async function get(kind,b){
+b.disabled=true;
+status.hidden=false;
+status.textContent="Preparing download…";
+
 try{
-if(kind==='json'){
-download(r.card,r.id+'.json');
+if(kind==="json"){
+download(new Blob([JSON.stringify(r.card,null,2)],{type:"application/json"}),r.id+".json");
 }else{
-const u=safeURL(r.png,true);
-const res=await fetch(u);
-if(!res.ok)throw Error('PNG file could not be loaded. Check its path.');
-const b=await res.blob();
-const sig=new Uint8Array(await b.slice(0,8).arrayBuffer());
-if(sig.join(',')!=='137,80,78,71,13,10,26,10')throw Error('The linked file is not a PNG.');
-download(b,r.id+'.png','image/png');
+const res=await fetch(url(r.png,true));
+if(!res.ok)throw Error();
+const blob=await res.blob();
+const sig=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+if(sig.join(",")!=="137,80,78,71,13,10,26,10")throw Error();
+download(blob,r.id+".png");
 }
-info.textContent='Download started.';
-try{
-const c=await track(r.id,kind);
-counts.textContent=countText(c);
+status.textContent="Download started.";
+if(counter)count(r.id,kind).then(showCount).catch(()=>{});
 }catch{
-info.textContent='Download started. Counter unavailable.';
+status.textContent="The file is temporarily unavailable.";
+}finally{
+b.disabled=false;
 }
-}catch(err){
-info.textContent=err.message;
-info.classList.add('error');
-}finally{btn.disabled=false}
 }
 }
 
-function openArt(src,alt){
-const u=safeURL(src);
-if(!u)return;
-$('fullArt').src=u;
-$('fullArt').alt=alt;
-$('artDialog').showModal();
-}
-$('closeArt').onclick=()=>$('artDialog').close();
-init();
+route();
+load();
 </script>
-
 </body>
 </html>
