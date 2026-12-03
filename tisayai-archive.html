@@ -5,134 +5,189 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TISAYAI · The Archive</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--surface:#141414;--gold:#c7b899;--line:#39352e;--text:#eeeae1;--muted:#aaa69e;font-family:Arial,Helvetica,sans-serif}
+:root{color-scheme:dark;--bg:#08090c;--surface:#101116;--gold:#d4c6a9;--line:#30313a;--text:#e9e7e3;--muted:#a2a3ad;font-family:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);background:radial-gradient(ellipse at top,#201b15,#0b0b0c 42%);min-height:100vh;font-size:16px}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 50% -8%,#191b25 0%,#0b0c11 40%,#08090c 75%);min-height:100vh;font-size:14px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.35;cursor:not-allowed}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 a{color:var(--gold);text-decoration:none}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
-.eyebrow{color:var(--gold);font-size:.7rem;text-transform:uppercase;letter-spacing:.22em;line-height:1.6}
+.eyebrow{color:var(--gold);font-size:.67rem;text-transform:uppercase;letter-spacing:.19em;line-height:1.6}
 .muted{color:var(--muted)}
 .hidden,[hidden]{display:none!important}
 .shell{width:min(100% - 32px,1160px);margin:auto}
-.masthead{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font:1.12rem Georgia,serif;letter-spacing:.19em;color:var(--text)}
-.sigil{font-size:1.8rem;line-height:1;color:var(--gold)}
-.tiny-link{max-width:42%;text-align:right;font-size:.69rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
-.lobby{text-align:center;max-width:1070px;margin:0 auto;padding:32px 0 28px}
-.lobby h1{font-size:clamp(2.6rem,8.5vw,6.1rem);letter-spacing:.13em;line-height:1.08;margin:15px 0 18px}
-.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 16px;max-width:360px;color:var(--gold)}
-.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #252730}
+.brand{display:flex;align-items:center;gap:9px;font:1rem Georgia,serif;letter-spacing:.19em;color:var(--text)}
+.sigil{font-size:1.8rem;line-height:1;color:var(--gold);text-shadow:0 0 18px #d4c6a94a}
+.tiny-link{max-width:42%;text-align:right;font-size:.66rem;text-transform:uppercase;letter-spacing:.13em;color:#a8a9b3}
+
+.lobby{text-align:center;max-width:960px;margin:0 auto;padding:23px 0 30px}
+.lobby h1{font-size:clamp(2.15rem,7vw,4.25rem);letter-spacing:.17em;line-height:1.08;margin:10px 0 12px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 11px;max-width:260px;color:var(--gold);font-size:.85rem}
+.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b9ad8c80)}
 .ornament:after{transform:rotate(180deg)}
-.lobby .subtitle{font-size:.72rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:25px}
-.hero{position:relative;display:block;width:100%;padding:0;border:1px solid #73664c;background:#101010;overflow:hidden;aspect-ratio:4/5;isolation:isolate}
-.hero img,.hero svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.hero img{object-position:center}
-.hero:hover img{transform:scale(1.025)}
-.hero:after{content:"";position:absolute;inset:7px;border:1px solid #c7b89942;pointer-events:none;z-index:2}
-.hero-caption{position:absolute;z-index:3;bottom:0;left:0;right:0;padding:65px 16px 24px;background:linear-gradient(transparent,#000d);text-align:center}
-.hero-caption span{display:inline-block;border:1px solid #c7b8999c;color:var(--gold);background:#0d0d0dc4;padding:13px 24px;letter-spacing:.19em;font-size:.73rem}
-.lobby-note{font-size:.67rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin:18px 0 25px}
-.btn,.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 15px;min-height:40px;text-transform:uppercase;letter-spacing:.09em;font-size:.73rem}
-.btn.primary,.chip.active{background:var(--gold);color:#171410;border-color:var(--gold)}
-.btn:hover,.chip:hover{border-color:var(--gold)}
+.lobby .subtitle{font-size:.63rem;color:#a9a9b5;letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+
+.hero{position:relative;display:block;width:100%;padding:0;border:1px solid #5e5a55;background:#08090c;overflow:hidden;aspect-ratio:3/2;isolation:isolate;box-shadow:0 18px 60px #0008,0 0 25px #bdc7ff0a;animation:arrival .9s ease both}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.93);transition:transform 1.2s ease}
+.hero:hover img{transform:scale(1.015)}
+.hero:after{content:"";position:absolute;inset:5px;border:1px solid #dbd9e233;pointer-events:none;z-index:2}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#eef1ff12 48%,transparent 73%);transform:translateX(-110%);animation:shimmer 9s ease-in-out infinite}
+
+.entrance-btn{display:inline-flex;align-items:center;gap:12px;margin:17px auto 0;padding:11px 22px;background:#101116;color:var(--gold);border:1px solid #68645e;font-size:.69rem;letter-spacing:.18em;text-transform:uppercase;transition:box-shadow .3s,border-color .3s}
+.entrance-btn:hover{border-color:#d4c6a9;box-shadow:0 0 22px #c7b89920}
+.entrance-btn span{font-size:1.05rem;animation:sigilPulse 4s ease-in-out infinite}
+.lobby-note{font-size:.65rem;color:#8e909e;letter-spacing:.18em;text-transform:uppercase;margin:17px 0}
+
+.btn,.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #32343e;background:#0e0f14;color:var(--text);padding:8px 10px;min-height:34px;text-transform:uppercase;letter-spacing:.1em;font-size:.67rem;transition:box-shadow .3s,border-color .3s}
+.btn.primary,.chip.active{background:#d4c6a9;color:#111217;border-color:#d4c6a9;box-shadow:0 0 12px #c7b89919}
+.btn:hover,.chip:hover{border-color:var(--gold);box-shadow:0 0 14px #c7b89920}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .stack{display:grid;gap:15px}
-.page{padding:28px 0 42px}
-.page h1{font-size:clamp(2.15rem,6vw,3.8rem);line-height:1.12;margin:6px 0 9px}
-.page-head{padding-bottom:17px}
-.nav{display:flex;gap:7px;overflow-x:auto;padding:0 0 18px;scrollbar-width:thin}
+.page{padding:21px 0 34px}
+.page h1{font-size:clamp(1.8rem,5.7vw,2.8rem);line-height:1.12;margin:5px 0 7px}
+.page-head{padding-bottom:12px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 13px;scrollbar-width:thin}
 .nav .btn{flex:0 0 auto}
-.registry{border:1px solid var(--line);padding:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;background:#151412}
-.registry h2{font-size:1.1rem;color:var(--gold);margin-bottom:5px}
-.registry p{font-size:.68rem;letter-spacing:.1em;color:var(--muted);line-height:1.5;text-transform:uppercase}
+
+.registry{border:1px solid #393b46;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px;background:linear-gradient(115deg,#11131b,#0f1015)}
+.registry h2{font-size:.96rem;letter-spacing:.06em;color:var(--gold);margin-bottom:5px}
+.registry p{font-size:.61rem;letter-spacing:.1em;color:#979aa5;line-height:1.5;text-transform:uppercase}
 .registry-count{white-space:nowrap;text-align:right;font-size:.62rem;letter-spacing:.15em;color:var(--gold)}
-.registry-count strong{font:1.7rem Georgia,serif;color:var(--text);display:inline-block;margin-right:4px}
-.filters{display:grid;gap:10px;margin-bottom:18px}
+.registry-count strong{font:1.48rem Georgia,serif;color:var(--text);display:inline-block;margin-right:4px}
+.filters{display:grid;gap:8px;margin-bottom:13px}
 .scroll-chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 3px;scrollbar-width:thin}
 .scroll-chips .chip{white-space:nowrap;flex-shrink:0}
-.chip{min-height:35px;padding:8px 12px;font-size:.68rem}
+.chip{min-height:32px;padding:7px 10px;font-size:.64rem}
 .searchbar{position:relative}
-.searchbar input{padding-left:37px}
-.searchbar:before{content:"⌕";position:absolute;top:5px;left:12px;font-size:1.65rem;color:var(--gold)}
-input,select{min-width:0;width:100%;padding:12px;border:1px solid var(--line);background:#101010;border-radius:0;font-size:16px}
+.searchbar input{padding-left:33px}
+.searchbar:before{content:"⌕";position:absolute;top:3px;left:12px;font-size:1.4rem;color:var(--gold)}
+input,select{min-width:0;width:100%;padding:10px 11px;border:1px solid #343640;background:#0d0e13;border-radius:0;font-size:14px}
 .filterline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.filterline select{font-size:.85rem}
-.filterline label{display:grid;gap:5px;font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.09em}
-.tag-filter{border:1px solid var(--line);padding:10px 12px}
-.tag-filter summary{cursor:pointer;color:var(--gold);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.filterline select{font-size:.8rem}
+.filterline label{display:grid;gap:5px;font-size:.67rem;color:var(--gold);text-transform:uppercase;letter-spacing:.09em}
+.tag-filter{border:1px solid var(--line);padding:8px 10px}
+.tag-filter summary{cursor:pointer;color:var(--gold);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase}
 .tag-filter .row{margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{border:1px solid var(--line);background:var(--surface);text-align:left;padding:0;overflow:hidden;min-width:0;border-radius:9px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.cover{position:relative;width:100%;aspect-ratio:2/3;background:radial-gradient(ellipse,#383025,#161411 65%);display:grid;place-items:center;overflow:hidden}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid #30323a;background:linear-gradient(145deg,#12141c,#0d0e12);text-align:left;padding:0;overflow:hidden;min-width:0;border-radius:5px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .3s}
+.card:hover{border-color:#aaa18a;transform:translateY(-2px);box-shadow:0 0 20px #c1c7e51a}
+.cover{position:relative;width:100%;aspect-ratio:2/3;background:radial-gradient(ellipse,#1b1d28,#101116 70%);display:grid;place-items:center;overflow:hidden}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cover .sigil{font-size:3rem}
-.cover-label{position:absolute;top:7px;left:7px;max-width:calc(100% - 14px);background:#0a0a0ad9;padding:4px 6px;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);border:1px solid #625944}
-.card-body{padding:11px;display:grid;gap:6px;width:100%;flex:1}
-.record{color:var(--muted);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase}
-.card h3{font-size:1.05rem;color:var(--gold);text-transform:uppercase;overflow-wrap:anywhere}
-.card p{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+.cover-label{position:absolute;top:7px;left:7px;max-width:calc(100% - 14px);background:#090a0ede;padding:4px 6px;font-size:.55rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);border:1px solid #53545e}
+.card-body{padding:10px;display:grid;gap:5px;width:100%;flex:1}
+.record{color:var(--muted);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase}
+.card h3{font-size:.98rem;letter-spacing:.025em;color:#ddd0b7;text-transform:uppercase;overflow-wrap:anywhere}
+.card p{font-size:.74rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .tags{display:flex;gap:5px;flex-wrap:wrap}
-.tag{font-size:.66rem;padding:3px 7px;border:1px solid #49443b;color:var(--gold);border-radius:20px;overflow-wrap:anywhere}
-.open-label{margin-top:auto;padding-top:6px;color:var(--gold);font-size:.59rem;text-transform:uppercase;letter-spacing:.1em}
-.empty{padding:46px 16px;text-align:center;color:var(--muted);border:1px solid var(--line);grid-column:1/-1;line-height:1.6}
+.tag{font-size:.62rem;padding:3px 6px;border:1px solid #3a3b45;color:#c6beaf;border-radius:20px;overflow-wrap:anywhere}
+.open-label{margin-top:auto;padding-top:6px;color:var(--gold);font-size:.58rem;text-transform:uppercase;letter-spacing:.1em}
+
+.empty{padding:46px 16px;text-align:center;color:var(--muted);border:1px solid #2d303a;background:#101116;grid-column:1/-1;line-height:1.6}
 .empty .sigil{display:block;margin-bottom:13px}
 .collection{width:100%;display:grid;gap:11px;border:1px solid var(--line);padding:0 0 16px;background:var(--surface);text-align:left;overflow:hidden}
 .collection h2,.collection p{margin:0 15px}
+.collection h2{font-size:1.2rem}
 .collection .cover{aspect-ratio:16/9}
 .collection .cover img{object-fit:cover;object-position:center 25%}
 .collections{display:grid;gap:14px}
-.summon{text-align:center;display:grid;justify-items:center;gap:20px;border:1px solid var(--line);padding:30px 16px;background:radial-gradient(ellipse at top,#242019,#101010)}
-.summon>.sigil{font-size:5rem}
-.summon select{font-size:.9rem}
+
+.summon{text-align:center;display:grid;justify-items:center;gap:20px;border:1px solid var(--line);padding:30px 16px;background:radial-gradient(ellipse at top,#1b1d29,#0d0e13)}
+.summon>.sigil{font-size:5rem;animation:sigilPulse 5s ease-in-out infinite}
+.summon select{font-size:.85rem}
 .summon .card{max-width:260px}
+
 .profile-grid{display:grid;gap:20px}
-.profile-cover{max-width:390px;margin:auto;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.block{border:1px solid var(--line);background:var(--surface);padding:16px;display:grid;gap:13px}
-.block h2{font-size:1.4rem;color:var(--gold)}
-.downloads .btn{width:100%;min-height:48px;font-size:.85rem}
+.profile-cover{max-width:390px;margin:auto;width:100%;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.block{border:1px solid #31333f;background:#101116;padding:15px;display:grid;gap:13px}
+.block h2{font-size:1.2rem;color:var(--gold)}
+.downloads .btn{width:100%;min-height:43px;font-size:.77rem}
 .downloads .primary{background:var(--accent,var(--gold));border-color:var(--accent,var(--gold));color:#141212}
 .external{display:flex;flex-wrap:wrap;gap:10px 16px}
-.external a{font-size:.72rem;color:var(--muted);border-bottom:1px solid #403b34}
+.external a{font-size:.72rem;color:var(--muted);border-bottom:1px solid #3c3b40}
 .external a:hover{color:var(--gold)}
-.small{font-size:.76rem;color:var(--muted)}
+.small{font-size:.72rem;color:var(--muted)}
 .detail{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .gallery button{padding:0;border:1px solid var(--line);background:#141414;aspect-ratio:3/4;overflow:hidden}
 .gallery img{width:100%;height:100%;object-fit:contain}
-.foot{border-top:1px solid var(--line);padding:19px 0 28px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}
+.foot{border-top:1px solid #252730;padding:19px 0 28px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.61rem;letter-spacing:.08em;text-transform:uppercase}
 .foot a{color:var(--muted)}
 dialog{max-width:95vw;max-height:92vh;background:#111;border:1px solid var(--line);padding:10px}
 dialog::backdrop{background:#000e}
 dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-fit:contain}
 
+/* ARCHIVIST MASCOT */
+
+.archivist{position:fixed;bottom:12px;right:12px;z-index:40;display:flex;align-items:flex-end;gap:6px;max-width:calc(100vw - 24px);pointer-events:none}
+.mascot-toggle{border:0;background:transparent;padding:0;line-height:0;flex:0 0 auto;width:min(27vw,126px);pointer-events:auto;filter:drop-shadow(0 0 15px #b7c2ff25)}
+.mascot-toggle img{display:block;width:100%;height:auto;max-height:210px;object-fit:contain;animation:mascotFloat 5s ease-in-out infinite}
+.mascot-dialog{pointer-events:auto;width:min(58vw,270px);background:#11131bf5;border:1px solid #7b7468;padding:12px;box-shadow:0 0 30px #000a;animation:arrival .3s ease both;margin-bottom:14px}
+.mascot-name{font:1rem Georgia,serif;color:var(--gold);margin-bottom:7px}
+.mascot-dialog p{font-size:.78rem;line-height:1.5;color:#e0dfe5}
+.mascot-dismiss{border:0;background:transparent;color:#a9a7ac;text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;padding:9px 0 0}
+
+/* ATMOSPHERIC ANIMATIONS */
+
+@keyframes arrival{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes shimmer{
+0%,62%{transform:translateX(-115%)}
+85%,100%{transform:translateX(115%)}
+}
+@keyframes sigilPulse{
+0%,100%{text-shadow:0 0 8px #d4c6a940}
+50%{text-shadow:0 0 21px #d4c6a97a}
+}
+@keyframes mascotFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-4px)}
+}
+.view:not(.hidden){animation:arrival .35s ease both}
+
+/* RESPONSIVE LAYOUT */
+
 @media(min-width:650px){
 .shell{width:min(100% - 64px,1160px)}
-.hero{aspect-ratio:16/9;max-height:65vh}
-.lobby{padding-top:50px}
-.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lobby{padding-top:35px}
+.hero{aspect-ratio:3/2}
+.page{padding-top:30px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card h3{font-size:1.13rem}
+.card-body{padding:12px}
+.registry{padding:14px 16px}
 .collections{grid-template-columns:repeat(2,minmax(0,1fr))}
 .profile-grid{grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);align-items:start;gap:28px}
 .profile-cover{max-width:none}
 .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
-.registry{padding:18px}
-.card-body{padding:15px}
-.card h3{font-size:1.25rem}
-.page{padding-top:40px}
+.archivist{right:24px;bottom:20px}
+.mascot-toggle{width:min(16vw,210px)}
+.mascot-toggle img{max-height:330px}
+.mascot-dialog{width:260px;padding:15px}
 }
 @media(min-width:1000px){
 .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 .collections{grid-template-columns:repeat(3,minmax(0,1fr))}
-.lobby h1{font-size:6rem}
-.filterline{grid-template-columns:1fr 1fr;max-width:440px}
+.filterline{max-width:440px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:400px){
+.brand{font-size:.92rem}
+.lobby h1{font-size:2.3rem}
+.masthead{padding:12px 0}
+.nav .btn{font-size:.64rem;padding:7px 9px}
+.card-body{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 
@@ -152,32 +207,11 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 <div class="ornament"><span>𒌐</span></div>
 <p class="subtitle">Welcome to the collection</p>
 
-<button class="hero" id="enterHero" aria-label="Enter the TisayAI archive">
-
-<svg id="heroFallback" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<radialGradient id="glow"><stop stop-color="#57452f"/><stop offset=".55" stop-color="#211c16"/><stop offset="1" stop-color="#090909"/></radialGradient>
-<linearGradient id="metal"><stop stop-color="#5e5039"/><stop offset=".5" stop-color="#d5c39c"/><stop offset="1" stop-color="#54432c"/></linearGradient>
-</defs>
-<rect width="1100" height="800" fill="url(#glow)"/>
-<g fill="none" stroke="url(#metal)" opacity=".75">
-<path d="M95 800V365Q95 80 550 22Q1005 80 1005 365V800" stroke-width="2"/>
-<path d="M135 800V370Q135 127 550 69Q965 127 965 370V800" stroke-width="1"/>
-<path d="M190 800V388Q190 190 550 124Q910 190 910 388V800" stroke-width="3"/>
-<path d="M245 800V411Q245 244 550 177Q855 244 855 411V800" stroke-width="1"/>
-<path d="M308 800V426Q308 300 550 238Q792 300 792 426V800" stroke-width="2"/>
-<path d="M36 0V800M67 0V800M1033 0V800M1064 0V800" opacity=".8"/>
-<path d="M0 720H1100M0 735H1100M0 750H1100"/>
-<circle cx="550" cy="450" r="154"/>
-<circle cx="550" cy="450" r="143" stroke-dasharray="3 9"/>
-<circle cx="550" cy="450" r="120"/>
-</g>
-<text x="550" y="506" fill="#c7b899" font-size="150" text-anchor="middle">𒌐</text>
-</svg>
-
-<img id="heroImage" alt="TisayAI entrance artwork" hidden>
-<div class="hero-caption"><span>ENTER THE ARCHIVE</span></div>
+<button class="hero" id="enterHero" aria-label="Enter the TisayAI archive" hidden>
+<img id="heroImage" alt="TisayAI entrance artwork">
 </button>
+
+<button id="enterBtn" class="entrance-btn" data-nav="archive">Enter the archive <span aria-hidden="true">𒌐</span></button>
 
 <p class="lobby-note">A collection of characters beyond worlds.</p>
 </section>
@@ -198,7 +232,10 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 </nav>
 
 <div class="registry">
-<div><h2>𒌐 THE COLLECTION</h2><p>Original characters, worlds &amp; stories.</p></div>
+<div>
+<h2>𒌐 THE COLLECTION</h2>
+<p>Original characters, worlds &amp; stories.</p>
+</div>
 <div class="registry-count"><strong id="recordCount">0</strong> RECORDS</div>
 </div>
 
@@ -216,7 +253,11 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 
 <div class="filterline">
 <label>Category<select id="category"><option value="">All categories</option></select></label>
-<label>Sort<select id="sort"><option value="latest">Latest releases</option><option value="az">Name A–Z</option><option value="featured">Featured first</option></select></label>
+<label>Sort<select id="sort">
+<option value="latest">Latest releases</option>
+<option value="az">Name A–Z</option>
+<option value="featured">Featured first</option>
+</select></label>
 </div>
 
 <div class="scroll-chips" id="ratings">
@@ -229,6 +270,7 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 <div class="eyebrow">Tags</div>
 <div class="row" id="tagFilters"></div>
 </div>
+
 </div>
 </details>
 
@@ -239,11 +281,15 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 </div>
 
 <div id="cards" class="cards"></div>
+
 </section>
 
 <section class="page view hidden" id="collections">
 
-<div class="page-head"><p class="eyebrow">TISAYAI / WORLDS</p><h1>Universes</h1></div>
+<div class="page-head">
+<p class="eyebrow">TISAYAI / WORLDS</p>
+<h1>Universes</h1>
+</div>
 
 <nav class="nav">
 <button class="btn" data-nav="home">Lobby</button>
@@ -253,6 +299,7 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 </nav>
 
 <div id="worlds" class="collections"></div>
+
 </section>
 
 <section class="page view hidden" id="summon">
@@ -269,22 +316,34 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 <span class="sigil">𒌐</span>
 <h1>SUMMON</h1>
 <p class="muted">Let fate choose your next character.</p>
+
 <div class="row">
-<select id="summonWorld" aria-label="Universe"><option value="">All universes</option></select>
-<select id="summonRating" aria-label="Content rating"><option value="">All ratings</option><option>SFW</option><option>NSFW</option></select>
+<select id="summonWorld" aria-label="Universe">
+<option value="">All universes</option>
+</select>
+<select id="summonRating" aria-label="Content rating">
+<option value="">All ratings</option>
+<option>SFW</option>
+<option>NSFW</option>
+</select>
 </div>
+
 <button class="btn primary" id="summonBtn">Summon character</button>
 <div id="summonResult"></div>
 </div>
+
 </section>
 
 <section class="page view hidden" id="profile">
+
 <nav class="nav">
 <button class="btn" data-nav="archive">Back to archive</button>
 <button class="btn" data-nav="home">Lobby</button>
 <button class="btn" data-nav="summon">Summon</button>
 </nav>
+
 <div id="profileContent"></div>
+
 </section>
 
 </main>
@@ -296,6 +355,20 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 
 </div>
 
+<aside class="archivist" id="archivist" hidden>
+
+<div class="mascot-dialog" id="mascotDialog" hidden>
+<div class="mascot-name" id="mascotName"></div>
+<p id="mascotGreeting"></p>
+<button id="dismissMascot" class="mascot-dismiss" type="button">Dismiss</button>
+</div>
+
+<button id="mascotToggle" class="mascot-toggle" aria-label="Speak to the archivist" type="button">
+<img id="mascotImage" alt="TisayAI mascot">
+</button>
+
+</aside>
+
 <dialog id="artDialog">
 <button class="btn" id="closeArt">Close</button>
 <img id="fullArt" alt="Character artwork">
@@ -303,24 +376,44 @@ dialog img{display:block;max-width:90vw;max-height:80vh;margin:8px auto;object-f
 
 <script>
 
-/* HERO ARTWORK SETTINGS */
+/* =================================================
+   TISAYAI — CUSTOM ARTWORK SETTINGS
+   HERO: 3:2 landscape artwork.
+   MASCOT: preferably a transparent PNG.
+   Paste direct ImgChest image URLs below.
+================================================= */
 
 const HERO_IMAGE_URL = "";
-const MOBILE_HERO_IMAGE_URL = "";
 
-/* CHARACTER DATABASE */
+const MASCOT_IMAGE_URL = "";
+
+const MASCOT_NAME = "The Archivist";
+
+const MASCOT_GREETING = "Welcome, traveler. Every soul has a story. Which one will you discover?";
+
+/* =================================================
+   CHARACTER DATABASE
+================================================= */
 
 const DATABASE="tisayai-archive.json";
 
 const $=id=>document.getElementById(id);
+
 function el(tag,cls,text){
 const n=document.createElement(tag);
 if(cls)n.className=cls;
 if(text!==undefined)n.textContent=text;
 return n;
 }
-function str(s){return typeof s==="string"?s:""}
-function list(s){return Array.isArray(s)?s.filter(v=>typeof v==="string"&&v.trim()):[]}
+
+function str(s){
+return typeof s==="string"?s:"";
+}
+
+function list(s){
+return Array.isArray(s)?s.filter(v=>typeof v==="string"&&v.trim()):[];
+}
+
 function url(s,relative=false){
 try{
 const u=new URL(s,location.href);
@@ -335,22 +428,27 @@ b.type="button";
 b.onclick=fn;
 return b;
 }
+
 function chip(text,fn,selected=false){
 return button(text,fn,"chip"+(selected?" active":""));
 }
+
 function tags(a){
 const d=el("div","tags");
 a.forEach(x=>d.append(el("span","tag",x)));
 return d;
 }
+
 function empty(text){
 const d=el("div","empty");
 d.append(el("span","sigil","𒌐"),el("p","",text));
 return d;
 }
+
 function cover(r){
 const d=el("div","cover");
 d.append(el("span","sigil","𒌐"));
+
 if(url(r.cover)){
 const im=el("img");
 im.src=url(r.cover);
@@ -360,38 +458,90 @@ im.onerror=()=>im.remove();
 d.append(im);
 }
 if(r.universe)d.append(el("span","cover-label",r.universe));
+
 return d;
 }
+
 function go(path){
 if(location.hash==="#"+path)route();
 else location.hash=path;
 }
 
+/* HERO ARTWORK */
+
 function setHero(){
-const mobile=matchMedia("(max-width:649px)").matches;
-const src=url(mobile&&MOBILE_HERO_IMAGE_URL?MOBILE_HERO_IMAGE_URL:HERO_IMAGE_URL);
+const src=url(HERO_IMAGE_URL);
 const im=$("heroImage");
-if(src){
+
+if(!src)return;
+
 im.onload=()=>{
-im.hidden=false;
-$("heroFallback").hidden=true;
+$("enterHero").hidden=false;
 };
 im.onerror=()=>{
-im.hidden=true;
-$("heroFallback").hidden=false;
+$("enterHero").hidden=true;
 };
 im.src=src;
-}else{
-im.hidden=true;
-$("heroFallback").hidden=false;
-}
 }
 
 setHero();
-matchMedia("(max-width:649px)").addEventListener("change",setHero);
+
 $("enterHero").onclick=()=>go("archive");
 
-let records=[],counter="",universe="",rating="",selectedTags=new Set(),loaded=false,failed=false;
+/* MASCOT INTERACTION */
+
+let mascotReady=false;
+let mascotSeen=false;
+
+function initMascot(){
+const src=url(MASCOT_IMAGE_URL);
+
+if(!src)return;
+
+const im=$("mascotImage");
+$("mascotName").textContent=MASCOT_NAME;
+$("mascotGreeting").textContent=MASCOT_GREETING;
+
+im.onload=()=>{
+mascotReady=true;
+updateMascot(location.hash.slice(1)||"home");
+};
+
+im.onerror=()=>{
+$("archivist").hidden=true;
+};
+
+im.src=src;
+}
+
+function updateMascot(view){
+const show=mascotReady&&view==="archive";
+
+$("archivist").hidden=!show;
+
+if(show&&!mascotSeen){
+mascotSeen=true;
+$("mascotDialog").hidden=false;
+}
+}
+
+$("mascotToggle").onclick=()=>{
+$("mascotDialog").hidden=!$("mascotDialog").hidden;
+};
+
+$("dismissMascot").onclick=()=>{
+$("mascotDialog").hidden=true;
+};
+
+initMascot();
+
+let records=[];
+let counter="";
+let universe="";
+let rating="";
+let selectedTags=new Set();
+let loaded=false;
+let failed=false;
 
 function normalize(r){
 return {
@@ -407,14 +557,16 @@ tags:list(r.tags),
 gallery:list(r.gallery),
 links:Array.isArray(r.links)?r.links.slice(0,4).filter(x=>x&&x.label&&url(x.url)):[],
 details:Array.isArray(r.details)?r.details.filter(x=>x&&x.label&&x.value):[],
-accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:"#c7b899"
+accent:/^#[0-9a-f]{6}$/i.test(r.accent)?r.accent:"#d4c6a9"
 };
 }
+
 function option(node,value,label=value){
 const o=el("option","",label);
 o.value=value;
 node.append(o);
 }
+
 function worlds(){
 return [...new Set(records.map(r=>r.universe).filter(Boolean))].sort();
 }
@@ -423,10 +575,13 @@ async function load(){
 try{
 const res=await fetch(DATABASE,{cache:"no-cache"});
 if(!res.ok)throw Error();
+
 const data=await res.json();
 if(!Array.isArray(data.characters))throw Error();
+
 records=data.characters.filter(r=>r&&r.status==="published"&&r.id&&r.name).map(normalize);
 counter=url(data.counterEndpoint);
+
 }catch{
 failed=true;
 console.warn("TisayAI archive is temporarily unavailable.");
@@ -439,18 +594,25 @@ route();
 
 function setup(){
 $("recordCount").textContent=records.length;
+
 [...new Set(records.map(r=>r.category))].sort().forEach(x=>option($("category"),x));
+
 worlds().forEach(x=>option($("summonWorld"),x));
+
 renderWorlds();
 filters();
 }
+
+/* CHARACTER DIRECTORY */
 
 function card(r){
 const b=el("button","card");
 b.type="button";
 b.setAttribute("aria-label","Open "+r.name);
 b.append(cover(r));
+
 const d=el("div","card-body");
+
 d.append(
 el("span","record","RECORD NO. "+String(records.indexOf(r)+1).padStart(3,"0")),
 el("h3","",r.name),
@@ -458,37 +620,47 @@ el("p","",r.subtitle||r.alias||r.category),
 tags(r.tags.slice(0,4)),
 el("span","open-label","OPEN CHARACTER FILE")
 );
+
 b.append(d);
 b.onclick=()=>go("character/"+r.id);
+
 return b;
 }
 
 function filters(){
 const u=$("universeFilters");
 u.replaceChildren();
+
 ["",...worlds()].forEach(w=>{
 u.append(chip(w||"All universes",()=>{
 universe=w;
 filters();
 },universe===w));
 });
+
 const t=$("tagFilters");
 t.replaceChildren();
+
 [...new Set(records.flatMap(r=>r.tags))].sort().forEach(x=>{
 t.append(chip(x,()=>{
 selectedTags.has(x)?selectedTags.delete(x):selectedTags.add(x);
 filters();
 },selectedTags.has(x)));
 });
+
 if(!t.children.length)t.append(el("span","small","No tags yet."));
+
 document.querySelectorAll("[data-rating]").forEach(b=>b.classList.toggle("active",b.dataset.rating===rating));
+
 renderCards();
 }
 
 function renderCards(){
+
 const q=$("search").value.toLowerCase().trim();
 const c=$("category").value;
 const s=$("sort").value;
+
 let found=records.filter(r=>
 (!universe||r.universe===universe)&&
 (!rating||r.rating===rating)&&
@@ -496,12 +668,15 @@ let found=records.filter(r=>
 [...selectedTags].every(t=>r.tags.includes(t))&&
 [r.name,r.alias,r.subtitle,r.universe,...r.tags].join(" ").toLowerCase().includes(q)
 );
+
 found.sort((a,b)=>
 s==="az"?a.name.localeCompare(b.name):
 s==="featured"?Number(b.featured)-Number(a.featured)||str(b.createdAt).localeCompare(str(a.createdAt)):
 str(b.createdAt).localeCompare(str(a.createdAt))
 );
+
 $("results").textContent=found.length+" of "+records.length+" records";
+
 $("cards").replaceChildren(...(
 found.length?found.map(card):[
 empty(!loaded?"Discovering character records…":failed?"The archive is temporarily unavailable. Please return shortly.":records.length?"No characters match your filters.":"New character records are coming soon.")
@@ -515,6 +690,7 @@ $("sort").onchange=renderCards;
 
 $("ratings").onclick=e=>{
 const b=e.target.closest("[data-rating]");
+
 if(b){
 rating=b.dataset.rating;
 filters();
@@ -529,14 +705,26 @@ $("sort").value="latest";
 filters();
 };
 
+/* UNIVERSE COLLECTIONS */
+
 function renderWorlds(){
+
 const d=$("worlds");
 d.replaceChildren();
+
 worlds().forEach(w=>{
+
 const group=records.filter(r=>r.universe===w);
 const b=el("button","collection");
+
 const lead=group.find(r=>r.featured&&url(r.cover))||group[0];
-b.append(cover(lead),el("h2","",w),el("p","small",group.length+" characters"));
+
+b.append(
+cover(lead),
+el("h2","",w),
+el("p","small",group.length+" characters")
+);
+
 b.onclick=()=>{
 universe=w;
 rating="";
@@ -544,40 +732,69 @@ selectedTags.clear();
 $("search").value=$("category").value="";
 go("archive");
 };
+
 d.append(b);
+
 });
+
 if(!d.children.length)d.append(empty("New universes are coming soon."));
 }
 
+/* SUMMON */
+
 $("summonBtn").onclick=()=>{
+
 const w=$("summonWorld").value;
 const s=$("summonRating").value;
+
 const a=records.filter(r=>(!w||r.universe===w)&&(!s||r.rating===s));
+
 $("summonResult").replaceChildren(
 a.length?card(a[Math.floor(Math.random()*a.length)]):empty("No characters are available to summon yet.")
 );
+
 };
 
+/* NAVIGATION */
+
 function route(){
-let path=location.hash.slice(1)||"home",view=path;
+
+let path=location.hash.slice(1)||"home";
+let view=path;
+
 if(path.startsWith("character/")){
+
 if(!loaded)return;
+
 const r=records.find(x=>x.id===path.slice(10));
-if(!r){go("archive");return}
+
+if(!r){
+go("archive");
+return;
+}
+
 view="profile";
 profile(r);
+
 }else if(!["home","archive","collections","summon"].includes(path)){
 view="home";
 }
+
 document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==view));
+
 if(view==="archive")filters();
+
+updateMascot(view);
+
 window.scrollTo(0,0);
+
 }
 
 document.addEventListener("click",e=>{
 const b=e.target.closest("[data-nav]");
 if(b)go(b.dataset.nav);
 });
+
 window.addEventListener("hashchange",route);
 
 function openArt(src,name){
@@ -585,33 +802,51 @@ $("fullArt").src=url(src);
 $("fullArt").alt=name;
 $("artDialog").showModal();
 }
+
 $("closeArt").onclick=()=>$("artDialog").close();
 
+/* DOWNLOAD SYSTEM */
+
 function download(blob,name){
+
 const u=URL.createObjectURL(blob);
+
 const a=el("a");
 a.href=u;
 a.download=name;
+
 document.body.append(a);
 a.click();
 a.remove();
+
 setTimeout(()=>URL.revokeObjectURL(u),2000);
+
 }
 
 async function count(id,kind){
+
 if(!counter)return null;
+
 const u=new URL(counter);
 u.searchParams.set("id",id);
+
 const r=await fetch(kind?counter:u,kind?{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({id,kind})
 }:{});
+
 if(!r.ok)throw Error();
+
 const x=await r.json();
+
 if(!Number.isFinite(x.png)||!Number.isFinite(x.json))throw Error();
+
 return x;
+
 }
+
+/* CHARACTER PROFILE */
 
 function profile(r){
 
@@ -630,6 +865,7 @@ c.onclick=()=>openArt(r.cover,r.name);
 }
 
 const right=el("div","stack");
+
 right.append(
 el("div","eyebrow",r.universe||r.category),
 el("h1","",r.name),
@@ -638,6 +874,7 @@ tags([r.rating,...r.tags])
 );
 
 const d=el("section","block downloads");
+
 d.append(
 el("p","eyebrow","Official character downloads"),
 el("h2","","Get the character")
@@ -648,111 +885,182 @@ const j=button("Download JSON",()=>get("json",j));
 
 p.disabled=!url(r.png,true);
 j.disabled=!r.card;
+
 d.append(p,j);
 
 const ct=el("p","small");
 const status=el("p","small");
+
 ct.hidden=true;
 status.hidden=true;
+
 d.append(ct,status);
 
 if(counter)count(r.id).then(showCount).catch(()=>{});
 
+/* SECONDARY PLATFORM LINKS */
+
 if(r.links.length){
+
 d.append(el("p","small","Also available on"));
+
 const a=el("div","external");
+
 r.links.forEach(x=>{
+
 const l=el("a","",x.label+" ↗");
+
 l.href=url(x.url);
 l.target="_blank";
 l.rel="noopener noreferrer";
+
 a.append(l);
+
 });
+
 d.append(a);
+
 }
 
 right.append(d);
 
 if(r.description){
+
 const b=el("section","block");
-b.append(el("h2","","Character introduction"),el("p","prose",r.description));
+
+b.append(
+el("h2","","Character introduction"),
+el("p","prose",r.description)
+);
+
 right.append(b);
+
 }
+
 if(r.details.length){
+
 const b=el("section","block");
 b.append(el("h2","","Character details"));
+
 r.details.forEach(x=>{
 const v=el("div","detail");
 v.append(el("span","muted",x.label),el("span","",x.value));
 b.append(v);
 });
+
 right.append(b);
+
 }
 
 g.append(c,right);
 root.append(g);
 
 if(r.lore){
+
 const b=el("section","block");
 b.style.marginTop="20px";
-b.append(el("h2","","Lore & worldbuilding"),el("p","prose",r.lore));
+
+b.append(
+el("h2","","Lore & worldbuilding"),
+el("p","prose",r.lore)
+);
+
 root.append(b);
+
 }
 
 if(r.gallery.length){
+
 const b=el("section","stack");
 b.style.marginTop="24px";
+
 b.append(el("h2","","Artwork"));
+
 const gallery=el("div","gallery");
+
 r.gallery.filter(x=>url(x)).forEach((x,i)=>{
+
 const a=el("button");
 const im=el("img");
+
 im.src=url(x);
 im.alt=r.name+" artwork "+(i+1);
 im.loading="lazy";
+
 a.append(im);
+
 a.onclick=()=>openArt(x,im.alt);
+
 gallery.append(a);
+
 });
+
 b.append(gallery);
 root.append(b);
+
 }
 
 function showCount(x){
+
 if(x){
+
 ct.hidden=false;
+
 ct.textContent=x.png.toLocaleString()+" PNG downloads · "+x.json.toLocaleString()+" JSON downloads";
+
 }
+
 }
 
 async function get(kind,b){
+
 b.disabled=true;
 status.hidden=false;
 status.textContent="Preparing download…";
 
 try{
+
 if(kind==="json"){
+
 download(new Blob([JSON.stringify(r.card,null,2)],{type:"application/json"}),r.id+".json");
+
 }else{
+
 const res=await fetch(url(r.png,true));
+
 if(!res.ok)throw Error();
+
 const blob=await res.blob();
+
 const sig=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+
 if(sig.join(",")!=="137,80,78,71,13,10,26,10")throw Error();
+
 download(blob,r.id+".png");
+
 }
+
 status.textContent="Download started.";
+
 if(counter)count(r.id,kind).then(showCount).catch(()=>{});
+
 }catch{
+
 status.textContent="The file is temporarily unavailable.";
+
 }finally{
+
 b.disabled=false;
+
 }
+
 }
+
 }
 
 route();
 load();
+
 </script>
 </body>
 </html>
