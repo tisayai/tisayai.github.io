@@ -1,6 +1,6 @@
 {
   "schema": "tisayai.archive.v1",
-  "counterEndpoint": "",
+  "counterEndpoint": "https://tisayai-downloads.tisayart.workers.dev",
   "characters": [
     {
       "id": "rui",
